@@ -1,102 +1,95 @@
 import { Dispatch, SetStateAction } from 'react';
 import Image from 'next/image';
-
-import HamburgerMenu from '@/components/HamburgerMenu';
-
-import classes from './header.module.scss';
-import Link from '../Link';
 import NextLink from 'next/link';
 import { useRouter } from 'next/router';
 
-interface CustomHeaderProps {
-    open: boolean;
-    toggle: Dispatch<SetStateAction<boolean>>;
+import HamburgerMenu from '@/components/HamburgerMenu';
+import Link from '@/components/Link';
+
+import classes from './header.module.scss';
+
+interface HeaderProps {
     theme: string;
     setTheme: Dispatch<SetStateAction<string>>;
+    open?: boolean;
+    toggle?: Dispatch<SetStateAction<boolean>>;
     showMenu?: boolean;
+    showVersion?: boolean;
+    compact?: boolean;
 }
 
-const CustomHeader = ({
-    open,
-    toggle,
-    theme,
-    setTheme,
-    showMenu = true
-}: CustomHeaderProps) => {
+const noop = () => {};
+
+const Header = ({
+    open = false,
+    toggle = noop,
+    showMenu = true,
+    showVersion = false,
+    compact = false
+}: HeaderProps) => {
     const { asPath } = useRouter();
-    const isActive = (url: string) => {
-        return asPath.startsWith(url);
-    };
+    const isActive = (url: string) => asPath.startsWith(url);
 
     return (
-        <header className={classes.header}>
+        <header
+            className={`${classes.header} ${
+                compact ? classes.header_compact : ''
+            }`}>
             <div className={classes.header__inner}>
                 <div className={classes.header__inner__left}>
                     <NextLink href="/" title="Go to Landing page">
-                        <span
-                            className={`${classes.header__inner__left__logo_mobile} icon-formfusion-circle`}
-                        />
-                        <span
-                            className={`${classes.header__inner__left__logo}`}>
-                            formfusion&nbsp;
-                            <span
-                                className={`${classes.header__inner__left__logo__version}`}>
-                                <Image
-                                    alt="NPM Version"
-                                    src="https://img.shields.io/npm/v/formfusion?style=social"
-                                    width={100}
-                                    height={20}
-                                    unoptimized
-                                />
-                            </span>
+                        <span className={classes.header__inner__left__logo}>
+                            {`<formfusion>`}
+                            {showVersion && (
+                                <>
+                                    &nbsp;
+                                    <span
+                                        className={
+                                            classes
+                                                .header__inner__left__logo__version
+                                        }>
+                                        <Image
+                                            alt="NPM Version"
+                                            src="https://img.shields.io/npm/v/formfusion?style=social"
+                                            width={100}
+                                            height={20}
+                                            unoptimized
+                                        />
+                                    </span>
+                                </>
+                            )}
                         </span>
                     </NextLink>
                 </div>
                 <div className={classes.header__inner__right}>
-                    <Link
-                        href="/docs"
-                        className={`${
-                            classes.header__inner__right__link_text
-                        } ${
-                            isActive('/docs')
-                                ? classes.header__inner__right__link_text_active
-                                : ''
-                        }`}
-                        title="Documentation">
-                        Learn
-                    </Link>
-                    <Link
-                        href="/playground"
-                        className={`${
-                            classes.header__inner__right__link_text
-                        } ${
-                            isActive('/playground')
-                                ? classes.header__inner__right__link_text_active
-                                : ''
-                        }`}
-                        title="Playground"
-                        style={{ marginRight: '1em' }}>
-                        Playground
-                    </Link>
-                    <button
-                        onClick={() =>
-                            setTheme(theme === 'standard' ? 'dark' : 'standard')
-                        }
-                        aria-label="Theme icon"
-                        className={classes.header__inner__right__btn_link}>
-                        <span
-                            className={`icon-${
-                                theme === 'standard' ? 'dark' : 'light'
-                            } ${classes.header__inner__right__link}`}
-                            title="Change theme"
-                        />
-                    </button>
+                    <nav className={classes.header__inner__right__nav}>
+                        <Link
+                            href="/docs"
+                            className={`${classes.header__inner__right__nav__link} ${
+                                isActive('/docs')
+                                    ? classes.header__inner__right__nav__link_active
+                                    : ''
+                            }`}
+                            title="Documentation">
+                            Learn
+                        </Link>
+                        <Link
+                            href="/playground"
+                            className={`${classes.header__inner__right__nav__link} ${
+                                isActive('/playground')
+                                    ? classes.header__inner__right__nav__link_active
+                                    : ''
+                            }`}
+                            title="Playground">
+                            Playground
+                        </Link>
+                    </nav>
                     <Link
                         href="https://github.com/corelabui"
                         rel="nofollow"
                         target="_blank"
                         icon="github"
-                        className={classes.header__inner__right__link_github}
+                        className={classes.header__inner__right__icon_github}
                         title="Github"
                     />
                     {showMenu && (
@@ -110,4 +103,4 @@ const CustomHeader = ({
     );
 };
 
-export default CustomHeader;
+export default Header;

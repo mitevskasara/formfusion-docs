@@ -18,14 +18,10 @@
 
     &__item {
         line-height: 2;
+        text-align: center;
 
         &::marker {
             color: var(--text);
-        }
-
-        & > p > code {
-            display: block;
-            text-align: center;
         }
     }
 }

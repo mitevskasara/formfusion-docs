@@ -1,5 +1,6 @@
 @import '@/core/styles/variables';
+@import '@/core/styles/mixins';
 
 .property {
-    font-size: 1.1em;
+    @include pill;
 }

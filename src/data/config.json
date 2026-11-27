@@ -36,6 +36,20 @@
             "default": "",
             "description": "This function offers the capability to reset the form, providing a clean slate for data entry and submission.",
             "required": false
+        },
+        {
+            "name": "formRef",
+            "type": "React.RefObject<HTMLFormElement>",
+            "default": "",
+            "description": "A ref to the native form element, used internally so that resetForm() can also reset the native field values.",
+            "required": false
+        },
+        {
+            "name": "onValidate",
+            "type": "(key: string, value: any) => void",
+            "default": "",
+            "description": "Runs validation for a single field. This is normally wired up automatically by the Input and Textarea components (and useConnect), so you rarely need to call it directly.",
+            "required": false
         }
     ]
 }

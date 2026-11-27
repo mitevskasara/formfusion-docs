@@ -8,14 +8,21 @@
             "type": "function",
             "default": "",
             "description": "This parameter defines the function that is executed when the form is submitted. It plays a crutial role in form handling by returning the values object, which encapsulates all the field values.",
-            "required": true
+            "required": false
         },
         {
             "name": "initialValues",
             "type": "{ [field: string]: string }",
             "default": "",
             "description": "The initialValues parameter allows you to specify the default values for the form fields.",
-            "required": true
+            "required": false
+        },
+        {
+            "name": "formRef",
+            "type": "React.RefObject<HTMLFormElement>",
+            "default": "",
+            "description": "A ref to the native form element. Pass it so resetForm() can also reset the native field values, not just the internal store. It's wired automatically when you render <Form config={config}>.",
+            "required": false
         },
         {
             "name": "validateOnChange",

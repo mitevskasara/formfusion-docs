@@ -3,8 +3,8 @@
     --accent: #6c757d;
     --accent-hover: #5a6268;
     --error: #bf6666;
-    --link: #0b60b0;
-    --link-hover: #40a2d8;
+    --link: var(--primary);
+    --link-hover: var(--primary-hover);
     --success: #75a47f;
 
     --success-light: #75a47f47;
@@ -12,20 +12,27 @@
 
     --lp-layout-background: #fafafb;
     --lp-layout-border: #e8e9e9;
+
+    --transition: 160ms ease;
 }
 
 a {
     text-decoration: none;
     color: var(--link);
+    transition: color var(--transition);
+}
+
+a:hover {
+    color: var(--link-hover);
 }
 
 code {
-    background-color: #f5f5f7;
-    padding: 3px 3px;
-    border-radius: 4px;
+    background-color: var(--code-background);
+    padding: 3px 5px;
+    border-radius: var(--border-radius, 4px);
     font-size: 0.9em;
     font-weight: 500;
-    color: #404756;
+    color: var(--code-text);
     border: 1px solid var(--border-color);
 }
 
@@ -49,6 +56,13 @@ code {
 b,
 strong {
     font-weight: 600;
+}
+
+.CoreLabUI__heading1,
+.CoreLabUI__heading2,
+.CoreLabUI__heading3,
+.CoreLabUI__heading4 {
+    font-family: var(--font-display);
 }
 
 .FormFusion {
