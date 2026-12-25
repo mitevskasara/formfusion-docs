@@ -1,11 +1,26 @@
+import { ReactNode } from 'react';
+import NextLink from 'next/link';
+
 import classes from './pagination.module.scss';
 
-interface PaginationProps {
+interface PaginationBaseProps {
     pages: number[];
     activePage?: number;
     boundary?: number;
-    onChange: (activePage: number) => void;
+    label?: string;
 }
+
+interface ButtonPaginationProps extends PaginationBaseProps {
+    onChange: (activePage: number) => void;
+    getHref?: never;
+}
+
+interface LinkPaginationProps extends PaginationBaseProps {
+    getHref: (page: number) => string;
+    onChange?: never;
+}
+
+type PaginationProps = ButtonPaginationProps | LinkPaginationProps;
 
 const paginateArray = (
     pages: number[],
@@ -25,57 +40,83 @@ const Pagination = ({
     pages,
     activePage = 1,
     boundary = 6,
-    onChange
+    label = 'Pagination',
+    onChange,
+    getHref
 }: PaginationProps) => {
     const allowNext = activePage < pages.length;
     const allowPrevious = activePage > 1;
 
-    const handlePrevious = () => {
-        if (allowPrevious) onChange(activePage - 1);
-    };
-
-    const handleNext = () => {
-        if (allowNext) onChange(activePage + 1);
+    const control = (
+        page: number,
+        content: ReactNode,
+        className: string,
+        props: { 'aria-label'?: string; 'aria-current'?: 'page' } = {},
+        enabled = true
+    ) => {
+        if (!enabled) {
+            return (
+                <span
+                    aria-disabled="true"
+                    className={`${className} ${classes.pagination__control_disabled}`}
+                    aria-label={props['aria-label']}>
+                    {content}
+                </span>
+            );
+        }
+        if (getHref) {
+            return (
+                <NextLink href={getHref(page)} className={className} {...props}>
+                    {content}
+                </NextLink>
+            );
+        }
+        return (
+            <button
+                type="button"
+                onClick={() => onChange?.(page)}
+                className={className}
+                {...props}>
+                {content}
+            </button>
+        );
     };
 
     return (
-        <div className={classes.pagination}>
-            <span
-                role="button"
-                tabIndex={allowPrevious ? 0 : -1}
-                aria-label="Previous page"
-                className={`icon-chevron-left ${classes.pagination__control} ${
-                    !allowPrevious ? classes.pagination__control_disabled : ''
-                }`}
-                onClick={handlePrevious}
-                onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') handlePrevious();
-                }}
-            />
-            {paginateArray(pages, activePage, boundary).map((i) => (
-                <button
-                    key={i}
-                    onClick={() => onChange(i)}
-                    aria-current={activePage === i ? 'page' : undefined}
-                    className={`${classes.pagination__page} ${
-                        activePage === i ? classes.pagination__page_active : ''
-                    }`}>
-                    {i}
-                </button>
+        <nav className={classes.pagination} aria-label={label}>
+            {control(
+                activePage - 1,
+                null,
+                `icon-chevron-left ${classes.pagination__control}`,
+                { 'aria-label': 'Previous page' },
+                allowPrevious
+            )}
+            {paginateArray(pages, activePage, boundary).map((page) => (
+                <span key={page}>
+                    {control(
+                        page,
+                        page,
+                        `${classes.pagination__page} ${
+                            activePage === page
+                                ? classes.pagination__page_active
+                                : ''
+                        }`,
+                        {
+                            'aria-label': `Page ${page}`,
+                            'aria-current':
+                                activePage === page ? 'page' : undefined
+                        }
+                    )}
+                </span>
             ))}
-            <span
-                role="button"
-                tabIndex={allowNext ? 0 : -1}
-                aria-label="Next page"
-                className={`icon-chevron-right ${classes.pagination__control} ${
-                    !allowNext ? classes.pagination__control_disabled : ''
-                }`}
-                onClick={handleNext}
-                onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') handleNext();
-                }}
-            />
-        </div>
+            {control(
+                activePage + 1,
+                null,
+                `icon-chevron-right ${classes.pagination__control}`,
+                { 'aria-label': 'Next page' },
+                allowNext
+            )}
+        </nav>
     );
 };
 
