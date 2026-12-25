@@ -26,7 +26,7 @@ const Link = ({
             }`}
             style={{ ...props.style, color }}>
             {children}
-            {icon && <span className={`icon-${icon}`} />}
+            {icon && <span className={`icon-${icon}`} aria-hidden />}
         </Component>
     );
 };

@@ -62,8 +62,7 @@ const Header = ({
                                     &nbsp;
                                     <span
                                         className={
-                                            classes
-                                                .header__inner__left__logo__version
+                                            classes.header__inner__left__logo__version
                                         }>
                                         <Image
                                             alt="NPM Version"
@@ -82,7 +81,9 @@ const Header = ({
                     <nav className={classes.header__inner__right__nav}>
                         <Link
                             href="/docs"
-                            className={`${classes.header__inner__right__nav__link} ${
+                            className={`${
+                                classes.header__inner__right__nav__link
+                            } ${
                                 isActive('/docs')
                                     ? classes.header__inner__right__nav__link_active
                                     : ''
@@ -92,7 +93,9 @@ const Header = ({
                         </Link>
                         <Link
                             href="/playground"
-                            className={`${classes.header__inner__right__nav__link} ${
+                            className={`${
+                                classes.header__inner__right__nav__link
+                            } ${
                                 isActive('/playground')
                                     ? classes.header__inner__right__nav__link_active
                                     : ''
@@ -108,17 +111,20 @@ const Header = ({
                         title={`Switch to ${nextTheme} theme`}
                         className={classes.header__inner__right__themeToggle}>
                         <span
-                            className={`icon-${theme === 'dark' ? 'light' : 'dark'}`}
+                            className={`icon-${
+                                theme === 'dark' ? 'light' : 'dark'
+                            }`}
                             aria-hidden
                         />
                     </button>
                     <Link
-                        href="https://github.com/corelabui"
-                        rel="nofollow"
+                        href="https://github.com/mitevskasara/formfusion"
+                        rel="nofollow noopener noreferrer"
                         target="_blank"
                         icon="github"
                         className={classes.header__inner__right__icon_github}
-                        title="Github"
+                        title="FormFusion on GitHub"
+                        aria-label="FormFusion on GitHub (opens in a new tab)"
                     />
                     {showMenu && (
                         <div className={classes.header__inner__right__menuIcon}>

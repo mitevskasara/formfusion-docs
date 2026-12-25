@@ -24,43 +24,109 @@ const Select = <T extends SelectOption>({
     placeholder
 }: SelectProps<T>) => {
     const [open, setOpen] = useState(false);
+    const [activeIndex, setActiveIndex] = useState(-1);
     const rootRef = useRef<HTMLDivElement>(null);
+    const buttonRef = useRef<HTMLButtonElement>(null);
+    const optionRefs = useRef<(HTMLLIElement | null)[]>([]);
     const id = useId();
+    const labelId = `${id}-label`;
+    const listId = `${id}-list`;
     const selected = options.find((option) => option.value === value);
+    const enabledIndexes = options
+        .map((option, index) => (option.disabled ? -1 : index))
+        .filter((index) => index >= 0);
 
     useEffect(() => {
         const onClickAway = (event: MouseEvent) => {
-            if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+            if (!rootRef.current?.contains(event.target as Node))
+                setOpen(false);
         };
         document.addEventListener('click', onClickAway);
         return () => document.removeEventListener('click', onClickAway);
     }, []);
 
+    useEffect(() => {
+        if (open && activeIndex >= 0) optionRefs.current[activeIndex]?.focus();
+    }, [open, activeIndex]);
+
+    const openMenu = () => {
+        const selectedIndex = options.findIndex(
+            (option) => option.value === value && !option.disabled
+        );
+        setActiveIndex(selectedIndex >= 0 ? selectedIndex : enabledIndexes[0]);
+        setOpen(true);
+    };
+
+    const close = () => {
+        setOpen(false);
+        buttonRef.current?.focus();
+    };
+
     const choose = (option: T) => {
         if (option.disabled) return;
         onChange(option);
-        setOpen(false);
+        close();
     };
 
-    const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-        if (event.key === 'Escape') setOpen(false);
+    const move = (step: number) => {
+        const position = enabledIndexes.indexOf(activeIndex);
+        const next =
+            enabledIndexes[
+                Math.min(
+                    Math.max(position + step, 0),
+                    enabledIndexes.length - 1
+                )
+            ];
+        setActiveIndex(next);
+    };
+
+    const onButtonKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            openMenu();
+        } else if (event.key === 'Escape') {
+            setOpen(false);
+        }
+    };
+
+    const onListKeyDown = (event: KeyboardEvent<HTMLUListElement>) => {
+        const keys: Record<string, () => void> = {
+            ArrowDown: () => move(1),
+            ArrowUp: () => move(-1),
+            Home: () => setActiveIndex(enabledIndexes[0]),
+            End: () =>
+                setActiveIndex(enabledIndexes[enabledIndexes.length - 1]),
+            Escape: close,
+            Tab: () => setOpen(false),
+            Enter: () => choose(options[activeIndex]),
+            ' ': () => choose(options[activeIndex])
+        };
+        const action = keys[event.key];
+        if (!action) return;
+        if (event.key !== 'Tab') event.preventDefault();
+        action();
     };
 
     return (
         <div className={classes.select} ref={rootRef}>
             {label && (
-                <label className={classes.select__label} htmlFor={id}>
+                <label
+                    id={labelId}
+                    className={classes.select__label}
+                    htmlFor={id}>
                     {label}
                 </label>
             )}
             <button
                 id={id}
+                ref={buttonRef}
                 type="button"
                 className={classes.select__control}
                 aria-haspopup="listbox"
                 aria-expanded={open}
-                onClick={() => setOpen((current) => !current)}
-                onKeyDown={onKeyDown}>
+                aria-controls={open ? listId : undefined}
+                onClick={() => (open ? setOpen(false) : openMenu())}
+                onKeyDown={onButtonKeyDown}>
                 <span
                     className={
                         selected ? undefined : classes.select__placeholder
@@ -75,14 +141,22 @@ const Select = <T extends SelectOption>({
                 />
             </button>
             {open && (
-                <ul className={classes.select__menu} role="listbox">
-                    {options.map((option) => (
+                <ul
+                    id={listId}
+                    className={classes.select__menu}
+                    role="listbox"
+                    aria-labelledby={label ? labelId : id}
+                    onKeyDown={onListKeyDown}>
+                    {options.map((option, index) => (
                         <li
                             key={option.value}
+                            ref={(element) => {
+                                optionRefs.current[index] = element;
+                            }}
                             role="option"
                             aria-selected={option.value === value}
                             aria-disabled={option.disabled}
-                            tabIndex={option.disabled ? -1 : 0}
+                            tabIndex={index === activeIndex ? 0 : -1}
                             className={[
                                 classes.select__menu__option,
                                 option.value === value &&
@@ -92,13 +166,7 @@ const Select = <T extends SelectOption>({
                             ]
                                 .filter(Boolean)
                                 .join(' ')}
-                            onClick={() => choose(option)}
-                            onKeyDown={(event) => {
-                                if (event.key === 'Enter' || event.key === ' ') {
-                                    event.preventDefault();
-                                    choose(option);
-                                }
-                            }}>
+                            onClick={() => choose(option)}>
                             {option.label}
                         </li>
                     ))}
