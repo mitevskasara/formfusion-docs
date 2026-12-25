@@ -1,5 +1,6 @@
 import { useRef, useEffect, useState } from 'react';
 import Button from '@/components/Button';
+import '@/utils/prismManual';
 import Prism from 'prismjs';
 import { copy } from '@/utils/general';
 import styles from './code.module.scss';
@@ -15,7 +16,7 @@ const Code = ({
     canCopy?: boolean;
     className?: string;
 }) => {
-    const codeRef = useRef(null);
+    const codeRef = useRef<HTMLElement>(null);
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
     const [title, setTitle] = useState('Copy');
 
@@ -33,12 +34,12 @@ const Code = ({
     }, []);
 
     useEffect(() => {
-        Prism.highlightAll();
+        if (codeRef.current) Prism.highlightElement(codeRef.current);
     }, [children]);
 
     return (
         <div className={`${styles.container} ${className}`}>
-            <pre className={styles.pre}>
+            <pre className={`${styles.pre} language-${language}`}>
                 <code ref={codeRef} className={`language-${language}`}>
                     {children}
                 </code>
