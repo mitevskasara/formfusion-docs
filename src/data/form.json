@@ -9,21 +9,28 @@
             "name": "children",
             "type": "Node",
             "default": "",
-            "description": "Children of the Form element such as Input, Textarea, Labels, Buttons etc.",
+            "description": "Children of the Form element such as Input, Textarea, Select, labels, buttons etc.",
             "required": true
         },
         {
             "name": "onSubmit",
             "type": "function",
             "default": "",
-            "description": "This property specifies the function that executes when the form is submitted. It returns a values object containing all field values.",
-            "required": true
+            "description": "This property specifies the function that executes when the form is submitted. It receives a values object containing all field values. Not needed when the form gets its onSubmit through <code>config</code>.",
+            "required": false
         },
         {
             "name": "initialValues",
             "type": "{ [field: string]: string }",
             "default": "",
             "description": "The initialValues property allows you to specify the default values for the form fields.",
+            "required": false
+        },
+        {
+            "name": "config",
+            "type": "ReturnType<typeof useForm>",
+            "default": "",
+            "description": "The object returned by <a href='/docs/api/useform'>useForm</a>. Pass it to share one form state between the Form, its fields and your component. Its onSubmit, initialValues and validation settings take precedence over the Form's own.",
             "required": false
         },
         {
