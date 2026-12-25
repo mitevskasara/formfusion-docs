@@ -1,6 +1,7 @@
 import ROUTES from './routes';
 
 export const SITE_URL = 'https://formfusion-eta.vercel.app';
+export const SITE_NAME = 'FormFusion';
 
 const META_DATA = {
     url: `${SITE_URL}/${ROUTES.home}`,

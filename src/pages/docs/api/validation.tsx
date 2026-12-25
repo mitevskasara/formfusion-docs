@@ -23,7 +23,7 @@ import Code from '@/components/Code';
 
 import info from '@/constants/patterns';
 
-import META_DATA, { SITE_URL } from '@/constants/metaData';
+import META_DATA from '@/constants/metaData';
 import { TYPES_TABLE_HEADERS, patternsToTableData } from '@/constants/tables';
 import ROUTES from '@/constants/routes';
 import { RULES } from '@/constants/examples';
@@ -94,8 +94,6 @@ const Types = () => {
             {...{
                 ...META_DATA,
                 title: 'Rich collection of validation patterns for form validation in React',
-                url: `${SITE_URL}/${ROUTES.validation}`,
-                canonical: `${SITE_URL}/${ROUTES.validation}`,
                 description:
                     "FormFusion extends the native input types with 500+ validation patterns that can be easily applied to form fields in React by using the 'type' property."
             }}>

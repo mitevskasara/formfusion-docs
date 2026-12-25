@@ -1,4 +1,4 @@
-import Head from 'next/head';
+import Seo from '@/components/Seo';
 import Typography from '@/components/Typography';
 
 import Header from '@/components/Header';
@@ -8,7 +8,7 @@ import ShowcaseExample from '@/components/ShowcaseExample';
 import ShowcaseFrame from '@/components/ShowcaseFrame';
 
 import EXAMPLES, { getExampleBySlug } from '@/data/showcaseExamples';
-import META_DATA, { SITE_URL } from '@/constants/metaData';
+import { SITE_URL } from '@/constants/metaData';
 import { download } from '@/utils/general';
 import { readExampleSource } from '@/utils/server/exampleSource';
 import { GetStaticProps } from 'next';
@@ -29,27 +29,32 @@ const ExamplePage = ({ slug, code }: IExampleProps) => {
 
     return (
         <>
-            <Head>
-                <title>{`${title} example | FormFusion`}</title>
-                <meta charSet="utf-8" />
-                <meta
-                    name="viewport"
-                    content="initial-scale=1.0, width=device-width"
-                />
-                <meta property="title" content={`${title} | FormFusion`} />
-                <meta name="description" content={description} />
-                <meta property="image" content={META_DATA.image} />
-                <meta
-                    property="og:url"
-                    content={`${SITE_URL}/examples/${slug}`}
-                />
-                <meta property="og:type" content="website" />
-                <meta property="og:title" content={`${title} | FormFusion`} />
-                <meta property="og:description" content={description} />
-                <meta property="og:image" content={META_DATA.image} />
-            </Head>
+            <Seo
+                title={`${title} example in React | FormFusion`}
+                description={description}
+                path={`/examples/${slug}`}
+                type="article"
+                jsonLd={{
+                    '@context': 'https://schema.org',
+                    '@type': 'BreadcrumbList',
+                    itemListElement: [
+                        {
+                            '@type': 'ListItem',
+                            position: 1,
+                            name: 'Examples',
+                            item: `${SITE_URL}/examples`
+                        },
+                        {
+                            '@type': 'ListItem',
+                            position: 2,
+                            name: title,
+                            item: `${SITE_URL}/examples/${slug}`
+                        }
+                    ]
+                }}
+            />
             <Header showMenu={false} />
-            <div className={classes.container}>
+            <main className={classes.container}>
                 <Link href="/examples" className={classes.back}>
                     &larr; Back to all examples
                 </Link>
@@ -70,7 +75,7 @@ const ExamplePage = ({ slug, code }: IExampleProps) => {
                         <Component />
                     </ShowcaseFrame>
                 </ShowcaseExample>
-            </div>
+            </main>
             <LPFooter />
         </>
     );

@@ -8,7 +8,7 @@ import Link from '@/components/Link';
 import FooterNavigation from '@/components/FooterNavigation';
 import Section from '@/components/Section';
 
-import META_DATA, { SITE_URL } from '@/constants/metaData';
+import META_DATA from '@/constants/metaData';
 
 import { Component } from './interfaces';
 import Code from '@/components/Code';
@@ -26,8 +26,7 @@ const API = ({ data }: IApiProps) => {
         <MainLayout
             {...{
                 ...META_DATA,
-                title: data?.subtitle,
-                url: `${SITE_URL}/${ROUTES.integrations}/${data?.key}`,
+                title: data?.subtitle ?? META_DATA.title,
                 description: data?.description ?? META_DATA.description
             }}>
             <Section title={`Integration with ${data?.title}`} margin={false}>

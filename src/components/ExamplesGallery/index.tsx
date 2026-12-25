@@ -1,4 +1,5 @@
 import Head from 'next/head';
+import Seo from '@/components/Seo';
 import Typography from '@/components/Typography';
 
 import Header from '@/components/Header';
@@ -6,8 +7,11 @@ import LPFooter from '@/components/LPFooter';
 import ShowcaseCard from '@/components/ShowcaseCard';
 import Pagination from '@/components/Pagination';
 
-import EXAMPLES, { getExampleBySlug } from '@/data/showcaseExamples';
-import META_DATA, { SITE_URL } from '@/constants/metaData';
+import EXAMPLES, {
+    EXAMPLES_PER_PAGE,
+    getExampleBySlug
+} from '@/data/showcaseExamples';
+import { SITE_URL } from '@/constants/metaData';
 
 import classes from './examplesGallery.module.scss';
 
@@ -30,21 +34,34 @@ const ExamplesGallery = ({ page, pageCount, items }: ExamplesGalleryProps) => {
         page === 1
             ? 'FormFusion examples: ready-to-use forms built in React'
             : `FormFusion examples, page ${page} of ${pageCount}`;
-    const description = `${EXAMPLES.length} ready-to-use React forms built with FormFusion: sign up, checkout, payments, bookings, surveys and more, with built-in validation, input masks and accessible error messages.`;
-    const url = `${SITE_URL}${galleryHref(page)}`;
+    const titles = items
+        .map((item) => getExampleBySlug(item.slug)?.title)
+        .filter((name): name is string => Boolean(name));
+    const description =
+        page === 1
+            ? `${EXAMPLES.length} ready-to-use React forms built with FormFusion: sign up, checkout, payments, bookings, surveys and more, with built-in validation, input masks and accessible error messages.`
+            : `React form examples built with FormFusion: ${titles.join(
+                  ', '
+              )}. Copy the source or open each form to try its validation.`;
 
     return (
         <>
+            <Seo
+                title={title}
+                description={description}
+                path={galleryHref(page)}
+                jsonLd={{
+                    '@context': 'https://schema.org',
+                    '@type': 'ItemList',
+                    name: title,
+                    itemListElement: items.map((item, index) => ({
+                        '@type': 'ListItem',
+                        position: (page - 1) * EXAMPLES_PER_PAGE + index + 1,
+                        url: `${SITE_URL}/examples/${item.slug}`
+                    }))
+                }}
+            />
             <Head>
-                <title>{title}</title>
-                <meta name="description" content={description} />
-                <link rel="canonical" href={url} />
-                <meta property="og:url" content={url} />
-                <meta property="og:type" content="website" />
-                <meta property="og:title" content={title} />
-                <meta property="og:description" content={description} />
-                <meta property="og:image" content={META_DATA.image} />
-                <meta name="keywords" content={META_DATA.keywords} />
                 {page > 1 && (
                     <link
                         rel="prev"

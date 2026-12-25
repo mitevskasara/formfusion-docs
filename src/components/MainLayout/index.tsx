@@ -5,41 +5,37 @@ import React, {
     useEffect,
     useState
 } from 'react';
-import Head from 'next/head';
+import { useRouter } from 'next/router';
 
 import Header from '@/components/Header';
 import LeftSidebar from '@/components/LeftSidebar';
 import Footer from '@/components/LPFooter';
 import VersionSwitcher from '@/components/VersionSwitcher';
 import Link from '@/components/Link';
+import Seo from '@/components/Seo';
 
 import classes from './main.module.scss';
 import Breadcrumbs from '../Breadcrumbs';
 
 type Props = {
     children?: ReactNode;
-    title?: string;
-    description?: string;
-    image?: string;
+    title: string;
+    description: string;
     keywords?: string;
-    url?: string;
-    canonical?: string;
     sidebar?: boolean;
     version?: 'v1' | 'v2';
 };
 
 const MainLayout = ({
     children,
-    url,
     title,
-    image = '',
     description,
     keywords,
-    canonical,
     sidebar = true,
     version = 'v2'
 }: Props) => {
     const [isOpen, setIsOpen] = useState<boolean>(false);
+    const path = useRouter().asPath.split(/[?#]/)[0];
 
     useEffect(() => {
         if (isOpen) {
@@ -51,24 +47,14 @@ const MainLayout = ({
 
     return (
         <div>
-            <Head>
-                <title>{title}</title>
-                <meta charSet="utf-8" />
-                <meta
-                    name="viewport"
-                    content="initial-scale=1.0, width=device-width"
-                />
-                <meta property="title" content={title} />
-                <meta name="description" content={description} />
-                <meta property="image" content={image} />
-
-                <meta property="og:url" content={url} />
-                <meta property="og:type" content="website" />
-                <meta property="og:title" content={title} />
-                <meta property="og:description" content={description} />
-                <meta property="og:image" content={image} />
-                <meta name="keywords" content={keywords}></meta>
-            </Head>
+            <Seo
+                title={title}
+                description={description}
+                keywords={keywords}
+                path={path}
+                type="article"
+                noindex={version === 'v1'}
+            />
             <Header open={isOpen} toggle={setIsOpen} showVersion compact />
             <Breadcrumbs right={<VersionSwitcher version={version} />} />
             <div className={classes.container}>

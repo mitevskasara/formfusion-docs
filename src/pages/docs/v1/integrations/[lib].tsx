@@ -26,7 +26,7 @@ const API = ({ data }: IApiProps) => {
         <MainLayout
             {...{
                 ...META_DATA,
-                title: data?.subtitle,
+                title: data?.subtitle ?? META_DATA.title,
                 url: `${SITE_URL}/${ROUTES.integrations}/${data?.key}`,
                 description: data?.description ?? META_DATA.description
             }}

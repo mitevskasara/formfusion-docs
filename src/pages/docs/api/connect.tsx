@@ -10,7 +10,7 @@ import Section from '@/components/Section';
 import PropsTable from '@/components/PropsTable';
 import Code from '@/components/Code';
 
-import META_DATA, { SITE_URL } from '@/constants/metaData';
+import META_DATA from '@/constants/metaData';
 import { USECONNECT_USAGE } from '@/constants/examples';
 import ROUTES from '@/constants/routes';
 const params = require(`@/data/connect.json`);
@@ -22,9 +22,7 @@ const Connect = () => {
                 ...META_DATA,
                 description:
                     'useConnect is a custom hook that allows integrating Form component and all of its features with any UI library such as Material UI, AntDesign, Reactstrap and more',
-                title: 'useConnect: a custom hook for integrating Form with any UI library.',
-                url: `${SITE_URL}/${ROUTES.connect}`,
-                canonical: `${SITE_URL}/${ROUTES.connect}`
+                title: 'useConnect: a custom hook for integrating Form with any UI library.'
             }}>
             <Section title="useConnect" margin={false}>
                 <Typography variant="body1">

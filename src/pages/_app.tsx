@@ -1,4 +1,5 @@
 import type { AppProps } from 'next/app';
+import Head from 'next/head';
 import { Inter, Space_Grotesk } from 'next/font/google';
 
 import { ThemeProvider } from '@/core/ThemeContext';
@@ -22,10 +23,16 @@ const displayFont = Space_Grotesk({
 export default function MyApp({ Component, pageProps }: AppProps) {
     return (
         <ThemeProvider>
-            <main
+            <Head>
+                <meta
+                    name="viewport"
+                    content="width=device-width, initial-scale=1"
+                />
+            </Head>
+            <div
                 className={`${font.className} ${font.variable} ${displayFont.variable}`}>
                 <Component {...pageProps} />
-            </main>
+            </div>
         </ThemeProvider>
     );
 }

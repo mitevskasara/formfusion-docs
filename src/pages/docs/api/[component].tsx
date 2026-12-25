@@ -10,13 +10,12 @@ import Section from '@/components/Section';
 import PropsTable from '@/components/PropsTable';
 import HTMLText from '@/components/HTMLText';
 
-import META_DATA, { SITE_URL } from '@/constants/metaData';
+import META_DATA from '@/constants/metaData';
 import { capitalize } from '@/utils/general';
 
 import { Component } from './interfaces';
 import Code from '@/components/Code';
 import { COMPONENTS } from '@/constants/examples';
-import ROUTES from '@/constants/routes';
 
 interface IApiProps {
     data: Component;
@@ -30,9 +29,7 @@ const API = ({ data }: IApiProps) => {
             {...{
                 ...META_DATA,
                 title: data?.metaTitle,
-                description: data?.metaDesc,
-                url: `${SITE_URL}/${ROUTES.home}/api/${data?.key}`,
-                canonical: `${SITE_URL}/${ROUTES.home}/api/${data?.key}`
+                description: data?.metaDesc
             }}>
             <Section title={data?.title} margin={false} titleVariant="p">
                 <h1 className="hidden">
