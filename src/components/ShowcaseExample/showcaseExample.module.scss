@@ -19,7 +19,8 @@
             font-size: small;
             font-weight: bold;
             cursor: pointer;
-            transition: background-color var(--transition), border-color var(--transition);
+            transition: background-color var(--transition),
+                border-color var(--transition);
 
             &_active {
                 @extend .container__tabs__tab;

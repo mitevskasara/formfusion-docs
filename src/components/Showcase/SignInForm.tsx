@@ -50,9 +50,7 @@ const SignInForm = () => {
                 <a href="#">Forgot password?</a>
             </div>
             {submitted && (
-                <div className={classes.success}>
-                    Signed in successfully!
-                </div>
+                <div className={classes.success}>Signed in successfully!</div>
             )}
             <button type="submit">Sign in</button>
         </Form>

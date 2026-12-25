@@ -9,15 +9,48 @@ const VAT: Record<string, string> = vat;
 const IBAN: Record<string, string> = iban;
 
 const COUNTRIES = [
-    { code: 'de', label: 'Germany', vatExample: 'DE123456789', ibanExample: 'DE89370400440532013000' },
-    { code: 'at', label: 'Austria', vatExample: 'ATU12345678', ibanExample: 'AT611904300234573201' },
-    { code: 'fr', label: 'France', vatExample: 'FR12345678901', ibanExample: 'FR1420041010050500013M02606' },
-    { code: 'nl', label: 'Netherlands', vatExample: 'NL123456789B01', ibanExample: 'NL91ABNA0417164300' },
-    { code: 'es', label: 'Spain', vatExample: 'ESX1234567X', ibanExample: 'ES9121000418450200051332' },
-    { code: 'it', label: 'Italy', vatExample: 'IT12345678901', ibanExample: 'IT60X0542811101000000123456' }
+    {
+        code: 'de',
+        label: 'Germany',
+        vatExample: 'DE123456789',
+        ibanExample: 'DE89370400440532013000'
+    },
+    {
+        code: 'at',
+        label: 'Austria',
+        vatExample: 'ATU12345678',
+        ibanExample: 'AT611904300234573201'
+    },
+    {
+        code: 'fr',
+        label: 'France',
+        vatExample: 'FR12345678901',
+        ibanExample: 'FR1420041010050500013M02606'
+    },
+    {
+        code: 'nl',
+        label: 'Netherlands',
+        vatExample: 'NL123456789B01',
+        ibanExample: 'NL91ABNA0417164300'
+    },
+    {
+        code: 'es',
+        label: 'Spain',
+        vatExample: 'ESX1234567X',
+        ibanExample: 'ES9121000418450200051332'
+    },
+    {
+        code: 'it',
+        label: 'Italy',
+        vatExample: 'IT12345678901',
+        ibanExample: 'IT60X0542811101000000123456'
+    }
 ];
 
-const COUNTRY_OPTIONS = COUNTRIES.map((c) => ({ value: c.code, label: c.label }));
+const COUNTRY_OPTIONS = COUNTRIES.map((c) => ({
+    value: c.code,
+    label: c.label
+}));
 
 const PaymentForm = () => {
     const [submitted, setSubmitted] = useState(false);

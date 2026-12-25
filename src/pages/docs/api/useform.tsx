@@ -17,7 +17,6 @@ import ROUTES from '@/constants/routes';
 const useFormParams = require(`@/data/useform.json`);
 const config = require(`@/data/config.json`);
 
-
 const UseForm = () => {
     return (
         <MainLayout
@@ -59,14 +58,8 @@ const UseForm = () => {
                     <br />
                     In TypeScript, <b>useForm</b> also accepts an optional
                     generic so <code>values</code> comes back typed instead of
-                    <code>{' '}
-                        {`{ [key: string]: any }`}
-                    </code>
-                    , e.g.{' '}
-                    <code>
-                        {`useForm<{ email: string }>({ ... })`}
-                    </code>
-                    .
+                    <code> {`{ [key: string]: any }`}</code>, e.g.{' '}
+                    <code>{`useForm<{ email: string }>({ ... })`}</code>.
                 </Typography>
                 <br />
                 <Typography variant="heading5" htmlElement="h3">

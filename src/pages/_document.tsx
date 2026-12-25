@@ -38,7 +38,7 @@ export default class MyDocument extends Document {
                         href="/favicon/favicon-16x16.png"
                     />
                     <link rel="manifest" href="/favicon/site.webmanifest" />
-                                        <meta
+                    <meta
                         name="google-site-verification"
                         content="bC7fHyGZ3NACYkZWFw52i_vdkXgxFyq1S3jkQjMdWcI"
                     />

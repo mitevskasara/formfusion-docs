@@ -11,18 +11,66 @@ const PHONES: Record<string, string> = phones;
 const TIN: Record<string, string> = tin;
 
 const COUNTRIES = [
-    { code: 'us', label: 'United States', passportExample: '123456789', phoneExample: '+12025551234' },
-    { code: 'gb', label: 'United Kingdom', passportExample: '123456789', phoneExample: '+447123456789' },
-    { code: 'jp', label: 'Japan', passportExample: 'AB1234567', phoneExample: '+819012345678' },
-    { code: 'de', label: 'Germany', passportExample: 'C01X00T47', phoneExample: '+4915123456789' },
-    { code: 'fr', label: 'France', passportExample: '12AB12345', phoneExample: '+33612345678' },
-    { code: 'au', label: 'Australia', passportExample: 'N1234567', phoneExample: '+61412345678' },
-    { code: 'br', label: 'Brazil', passportExample: 'FZ123456', phoneExample: '+5511912345678' },
-    { code: 'in', label: 'India', passportExample: 'A1234567', phoneExample: '+919812345678' },
-    { code: 'cn', label: 'China', passportExample: 'G12345678', phoneExample: '+8613812345678' }
+    {
+        code: 'us',
+        label: 'United States',
+        passportExample: '123456789',
+        phoneExample: '+12025551234'
+    },
+    {
+        code: 'gb',
+        label: 'United Kingdom',
+        passportExample: '123456789',
+        phoneExample: '+447123456789'
+    },
+    {
+        code: 'jp',
+        label: 'Japan',
+        passportExample: 'AB1234567',
+        phoneExample: '+819012345678'
+    },
+    {
+        code: 'de',
+        label: 'Germany',
+        passportExample: 'C01X00T47',
+        phoneExample: '+4915123456789'
+    },
+    {
+        code: 'fr',
+        label: 'France',
+        passportExample: '12AB12345',
+        phoneExample: '+33612345678'
+    },
+    {
+        code: 'au',
+        label: 'Australia',
+        passportExample: 'N1234567',
+        phoneExample: '+61412345678'
+    },
+    {
+        code: 'br',
+        label: 'Brazil',
+        passportExample: 'FZ123456',
+        phoneExample: '+5511912345678'
+    },
+    {
+        code: 'in',
+        label: 'India',
+        passportExample: 'A1234567',
+        phoneExample: '+919812345678'
+    },
+    {
+        code: 'cn',
+        label: 'China',
+        passportExample: 'G12345678',
+        phoneExample: '+8613812345678'
+    }
 ];
 
-const COUNTRY_OPTIONS = COUNTRIES.map((c) => ({ value: c.code, label: c.label }));
+const COUNTRY_OPTIONS = COUNTRIES.map((c) => ({
+    value: c.code,
+    label: c.label
+}));
 
 const TravelBookingForm = () => {
     const [submitted, setSubmitted] = useState(false);
@@ -100,9 +148,7 @@ const TravelBookingForm = () => {
                     No EU Tax ID needed for {current.label} passport holders.
                 </p>
             )}
-            {submitted && (
-                <div className={classes.success}>Trip booked!</div>
-            )}
+            {submitted && <div className={classes.success}>Trip booked!</div>}
             <button type="submit">Book trip</button>
         </Form>
     );

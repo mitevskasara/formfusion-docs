@@ -20,7 +20,10 @@ $card-accents: (
     height: $height;
     z-index: 0;
     pointer-events: none;
-    background-image: linear-gradient(var(--hero-grid) 1px, var(--alpha-clear) 1px),
+    background-image: linear-gradient(
+            var(--hero-grid) 1px,
+            var(--alpha-clear) 1px
+        ),
         linear-gradient(90deg, var(--hero-grid) 1px, var(--alpha-clear) 1px);
     background-size: 72px 48px;
     transform: perspective(450px) rotateX(55deg);

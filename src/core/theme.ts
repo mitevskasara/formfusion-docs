@@ -1,9 +1,21 @@
-const mint = { light: '#0B7A54', lightHover: '#08603F', dark: '#5BE3AE', darkHover: '#86ECC5' };
+const mint = {
+    light: '#0B7A54',
+    lightHover: '#08603F',
+    dark: '#5BE3AE',
+    darkHover: '#86ECC5'
+};
 const violet = { light: '#6B4EE6', dark: '#B4A5FF' };
 const coral = { light: '#BC3460', dark: '#FF9AAE' };
 const amber = { light: '#975700', dark: '#FFCB70' };
 const sky = { light: '#0A6BAA', dark: '#7CCBFF' };
-const ink = { 950: '#0D0E1C', 900: '#121427', 850: '#1A1C33', 800: '#212443', 750: '#262946', 700: '#2D3155' };
+const ink = {
+    950: '#0D0E1C',
+    900: '#121427',
+    850: '#1A1C33',
+    800: '#212443',
+    750: '#262946',
+    700: '#2D3155'
+};
 const paper = { 50: '#FAF8F5', 100: '#F4F1EC', 200: '#E7E2DA' };
 
 // Code surfaces stay dark in both themes so syntax colors read the same everywhere.

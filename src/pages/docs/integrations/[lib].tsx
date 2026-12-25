@@ -43,10 +43,10 @@ const API = ({ data }: IApiProps) => {
                 </Typography>
                 <br />
                 <Typography variant="body1">
-                    For a successful implementation of{' '}
-                    <b>useConnect</b>, you&apos;ll need access to the form
-                    configuration object, a field <b>name</b> (its fourth
-                    argument is required), and to select the
+                    For a successful implementation of <b>useConnect</b>,
+                    you&apos;ll need access to the form configuration object, a
+                    field <b>name</b> (its fourth argument is required), and to
+                    select the
                     <Link href={`/${ROUTES.validation}`}>
                         &nbsp;input type
                     </Link>{' '}

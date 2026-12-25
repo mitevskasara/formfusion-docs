@@ -66,9 +66,11 @@ const Table = ({ headers, data }: TableProps) => (
                 .filter((row): row is object => row !== null)
                 .map((row, rowIndex) => (
                     <tr key={rowIndex}>
-                        {Object.entries(row).map(([key, cell]: [string, Cell]) => (
-                            <td key={key}>{renderCell(cell)}</td>
-                        ))}
+                        {Object.entries(row).map(
+                            ([key, cell]: [string, Cell]) => (
+                                <td key={key}>{renderCell(cell)}</td>
+                            )
+                        )}
                     </tr>
                 ))}
         </tbody>

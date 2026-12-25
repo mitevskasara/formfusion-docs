@@ -12,7 +12,9 @@ const toDeclarations = (theme: Record<string, string>) =>
 
 export const themeStylesheet =
     `:root{color-scheme:light;${toDeclarations(THEMES.light)}}` +
-    `:root[data-theme='dark']{color-scheme:dark;${toDeclarations(THEMES.dark)}}`;
+    `:root[data-theme='dark']{color-scheme:dark;${toDeclarations(
+        THEMES.dark
+    )}}`;
 
 // Runs before first paint so the stored or OS-preferred theme never flashes.
 export const themeInitScript = `(function(){try{var t=localStorage.getItem('${THEME_STORAGE_KEY}');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){}})();`;

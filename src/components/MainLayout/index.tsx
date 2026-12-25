@@ -69,15 +69,8 @@ const MainLayout = ({
                 <meta property="og:image" content={image} />
                 <meta name="keywords" content={keywords}></meta>
             </Head>
-            <Header
-                open={isOpen}
-                toggle={setIsOpen}
-                showVersion
-                compact
-            />
-            <Breadcrumbs
-                right={<VersionSwitcher version={version} />}
-            />
+            <Header open={isOpen} toggle={setIsOpen} showVersion compact />
+            <Breadcrumbs right={<VersionSwitcher version={version} />} />
             <div className={classes.container}>
                 {sidebar && (
                     <LeftSidebar
@@ -89,13 +82,12 @@ const MainLayout = ({
                 <main className={classes.main}>
                     {version === 'v1' && (
                         <div className={classes.legacyNotice}>
-                            You&apos;re viewing legacy <strong>v1</strong>{' '}
-                            docs for formfusion 1.x.{' '}
+                            You&apos;re viewing legacy <strong>v1</strong> docs
+                            for formfusion 1.x.{' '}
                             <Link href="/docs">Switch to the latest docs</Link>{' '}
-                            for
-                            formfusion 2.0. Interactive examples on this page
-                            run against the latest installed package, so they
-                            may not perfectly reflect 1.x behavior.
+                            for formfusion 2.0. Interactive examples on this
+                            page run against the latest installed package, so
+                            they may not perfectly reflect 1.x behavior.
                         </div>
                     )}
                     {children}

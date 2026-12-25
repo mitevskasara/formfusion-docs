@@ -11,14 +11,47 @@ const POSTCODES: Record<string, string> = postcodes;
 const PHONES: Record<string, string> = phones;
 
 const COUNTRIES = [
-    { code: 'de', label: 'Germany', plateExample: 'M AB 1234', postcodeExample: '10115', phoneExample: '+4915123456789' },
-    { code: 'fr', label: 'France', plateExample: 'AB-123-CD', postcodeExample: '75008', phoneExample: '+33612345678' },
-    { code: 'se', label: 'Sweden', plateExample: 'ABC12A', postcodeExample: '114 18', phoneExample: '+46701234567' },
-    { code: 'at', label: 'Austria', plateExample: 'B1234', postcodeExample: '1010', phoneExample: '+436612345678' },
-    { code: 'pt', label: 'Portugal', plateExample: 'AA-12-BB', postcodeExample: '1000-001', phoneExample: '+351912345678' }
+    {
+        code: 'de',
+        label: 'Germany',
+        plateExample: 'M AB 1234',
+        postcodeExample: '10115',
+        phoneExample: '+4915123456789'
+    },
+    {
+        code: 'fr',
+        label: 'France',
+        plateExample: 'AB-123-CD',
+        postcodeExample: '75008',
+        phoneExample: '+33612345678'
+    },
+    {
+        code: 'se',
+        label: 'Sweden',
+        plateExample: 'ABC12A',
+        postcodeExample: '114 18',
+        phoneExample: '+46701234567'
+    },
+    {
+        code: 'at',
+        label: 'Austria',
+        plateExample: 'B1234',
+        postcodeExample: '1010',
+        phoneExample: '+436612345678'
+    },
+    {
+        code: 'pt',
+        label: 'Portugal',
+        plateExample: 'AA-12-BB',
+        postcodeExample: '1000-001',
+        phoneExample: '+351912345678'
+    }
 ];
 
-const COUNTRY_OPTIONS = COUNTRIES.map((c) => ({ value: c.code, label: c.label }));
+const COUNTRY_OPTIONS = COUNTRIES.map((c) => ({
+    value: c.code,
+    label: c.label
+}));
 
 const VehicleRegistrationForm = () => {
     const [submitted, setSubmitted] = useState(false);

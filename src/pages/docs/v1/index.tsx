@@ -21,7 +21,6 @@ import GridList from '@/components/GridList';
 import { rules } from 'formfusion';
 import CodePreview from '@/components/CodePreview';
 
-
 const FormFusion = () => {
     const exampleRef = useRef<HTMLElement | null>(null);
 

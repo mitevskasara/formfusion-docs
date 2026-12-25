@@ -12,7 +12,11 @@
 }
 
 // Animated underline that grows outward from the center on hover.
-@mixin underline-grow($color: var(--primary-hover), $thickness: 2px, $offset: -4px) {
+@mixin underline-grow(
+    $color: var(--primary-hover),
+    $thickness: 2px,
+    $offset: -4px
+) {
     position: relative;
 
     &::after {

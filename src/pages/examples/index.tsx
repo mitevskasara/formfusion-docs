@@ -14,7 +14,9 @@ const ExamplesGallery = () => {
     return (
         <>
             <Head>
-                <title>FormFusion examples: ready-to-use forms built in React</title>
+                <title>
+                    FormFusion examples: ready-to-use forms built in React
+                </title>
                 <meta charSet="utf-8" />
                 <meta
                     name="viewport"
@@ -46,10 +48,10 @@ const ExamplesGallery = () => {
                         Examples
                     </Typography>
                     <Typography variant="body1">
-                        A gallery of common forms built with FormFusion.
-                        Open any card for the full, interactive version, or
-                        download the isolated source to drop straight into
-                        your own project.
+                        A gallery of common forms built with FormFusion. Open
+                        any card for the full, interactive version, or download
+                        the isolated source to drop straight into your own
+                        project.
                     </Typography>
                 </div>
                 <div className={classes.grid}>

@@ -15,7 +15,6 @@ import { USECONNECT_USAGE } from '@/constants/examples';
 import ROUTES from '@/constants/routes';
 const params = require(`@/data/connect.json`);
 
-
 const Connect = () => {
     return (
         <MainLayout
@@ -31,8 +30,8 @@ const Connect = () => {
                 <Typography variant="body1">
                     The useConnect hook provides you with the flexibility to
                     integrate <strong>FormFusion </strong>
-                    into your custom Field component, offering an alternative
-                    to FormFusion&apos;s default
+                    into your custom Field component, offering an alternative to
+                    FormFusion&apos;s default
                     <Link href={`/${ROUTES.input}`}>&nbsp;Input</Link> or
                     <Link href={`/${ROUTES.textarea}`}>
                         &nbsp;Textarea
@@ -40,8 +39,8 @@ const Connect = () => {
                     elements.
                     <br />
                     <br />
-                    useConnect is not limited to just custom Field
-                    components; it also plays a crucial role in integrating{' '}
+                    useConnect is not limited to just custom Field components;
+                    it also plays a crucial role in integrating{' '}
                     <strong>FormFusion </strong> with various UI libraries,
                     amplifying the potential of your web applications. For a
                     step-by-step guide on these integrations, refer to the
@@ -51,11 +50,11 @@ const Connect = () => {
                     <br />
                     It&apos;s worth highlighting that useConnect works in
                     synergy with the
-                    <Link href={`/${ROUTES.useform}`}>&nbsp;UseForm</Link>{' '}
-                    hook, ensuring a harmonious and efficient form management
-                    process. Unlike the removed <code>connect</code> function
-                    it replaces, useConnect requires a fourth argument
-                    naming the field&apos;s <code>name</code> (e.g.{' '}
+                    <Link href={`/${ROUTES.useform}`}>&nbsp;UseForm</Link> hook,
+                    ensuring a harmonious and efficient form management process.
+                    Unlike the removed <code>connect</code> function it
+                    replaces, useConnect requires a fourth argument naming the
+                    field&apos;s <code>name</code> (e.g.{' '}
                     <code>{`{ name: 'email' }`}</code>) and throws if it is
                     missing.
                 </Typography>

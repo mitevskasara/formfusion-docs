@@ -28,7 +28,8 @@
         padding: 0.2em;
         border: 1px solid transparent;
         color: var(--text);
-        transition: border-color var(--transition), background-color var(--transition);
+        transition: border-color var(--transition),
+            background-color var(--transition);
 
         &_active {
             border: 1px solid var(--primary);

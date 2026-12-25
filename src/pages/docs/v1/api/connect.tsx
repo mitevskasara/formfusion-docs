@@ -15,7 +15,6 @@ import { CONNECT_USAGE } from '@/constants/examplesV1';
 import { ROUTES_V1 as ROUTES } from '@/constants/routes';
 const params = require(`@/data/v1/connect.json`);
 
-
 const Connect = () => {
     return (
         <MainLayout

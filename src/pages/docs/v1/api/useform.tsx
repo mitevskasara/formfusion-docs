@@ -17,7 +17,6 @@ import { ROUTES_V1 as ROUTES } from '@/constants/routes';
 const useFormParams = require(`@/data/v1/useform.json`);
 const config = require(`@/data/v1/config.json`);
 
-
 const UseForm = () => {
     return (
         <MainLayout
