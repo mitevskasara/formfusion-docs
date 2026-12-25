@@ -69,7 +69,7 @@
         },
         {
             "name": "classes",
-            "type": "{ root: string; field: string; label: string; error: string; helperText: string; }",
+            "type": "{ root?: string; field?: string; label?: string; error?: string; helperText?: string; }",
             "default": "",
             "description": "Classes applied to the root, field, label, error and helper text elements.",
             "required": false
