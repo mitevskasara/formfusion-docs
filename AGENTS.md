@@ -35,6 +35,8 @@ npm run format         # prettier --write .
 npm run check-format   # prettier --check .
 npm run check-colors   # no raw colors outside the theme
 npm run check-branch   # branch name follows type/topic
+npm run sitemap        # regenerate public/sitemap.xml
+npm run check-sitemap  # sitemap matches the routes and examples
 npm run build          # production build, prerenders every page
 npm run verify         # everything CI runs, in order
 ```
@@ -50,6 +52,7 @@ The rules in this file are enforced wherever a check can do it. A failing check 
 | Rule                                                            | Enforced by                                                       |
 | --------------------------------------------------------------- | ----------------------------------------------------------------- |
 | No raw colors in stylesheets or inline styles                   | `check-colors`                                                    |
+| The sitemap lists every indexable page                          | `check-sitemap`                                                   |
 | No `any`                                                        | ESLint `no-restricted-syntax` (warning; existing uses are legacy) |
 | Prettier formatting                                             | `check-format`, `.claude/hooks/after-edit.mjs`                    |
 | Conventional Commits with lowercase types                       | `commit-msg` hook, CI                                             |
@@ -102,6 +105,14 @@ Never type something as `any` (`: any`, `as any`, `<any>`, `any[]`), even to sil
 - **Server rendering:** pages are statically generated. Don't read `window`, `document` or `localStorage` at import time or during render; do it in effects or event handlers. Anything that must be right before paint (the theme) goes in the inline script in `_document.tsx`.
 - **Raw HTML in data:** descriptions in `src/data/*.json` are rendered as HTML. Escape angle brackets in code (`&lt;Form&gt;`) and wrap code in `<code>`, or the browser parses it as a real element and hydration fails.
 - **Security:** `dangerouslySetInnerHTML` only renders repository-owned content. Secrets come only from environment variables and never from `NEXT_PUBLIC_*`.
+
+## SEO
+
+- Every page renders the `Seo` component (pages using `MainLayout` get it from there): a unique title, a description of about 150 characters, and a `path` that builds the canonical URL and `og:url`. Don't write `<title>` or meta tags by hand.
+- Each page has one `<main>` and one `<h1>`. The viewport tag is set once in `_app.tsx`.
+- The v1 docs are `noindex` so they don't compete with the current docs. Pages that shouldn't be found get `noindex` too.
+- `public/sitemap.xml` is generated from `src/constants/routes.ts` and the examples in `src/data/showcaseExamples.ts`. After adding a route or an example, run `npm run sitemap` and commit the result.
+- Structured data goes through the `jsonLd` prop of `Seo` (or `serializeJsonLd`), never a hand-written string.
 
 ## Documentation
 

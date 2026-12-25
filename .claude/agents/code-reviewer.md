@@ -30,7 +30,9 @@ Specialist reviewers cover accessibility and security in depth. Report a problem
 
 **SEO and content**
 
-- Every page has a unique `<title>`, a `description` and Open Graph tags.
+- Every page renders `Seo` with a unique title, a description and the right `path`, so its canonical URL is correct. v1 and hidden pages are `noindex`.
+- A new route or example is in `public/sitemap.xml` (`npm run sitemap`).
+- Each page has one `<main>` and one `<h1>`.
 - Copy is accurate and consistent with the rest of the site.
 
 **Commits**
