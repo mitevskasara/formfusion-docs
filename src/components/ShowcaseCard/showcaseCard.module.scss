@@ -10,13 +10,10 @@ $preview-scale: 0.6;
     border-radius: var(--border-radius);
     background-color: var(--background);
     overflow: hidden;
-    transition: box-shadow var(--transition), transform var(--transition),
-        border-color var(--transition);
+    transition: border-color var(--transition);
 
     &:hover {
-        box-shadow: var(--box-shadow-hover);
-        border-color: var(--primary-disabled);
-        transform: translateY(-3px);
+        border-color: var(--primary);
     }
 
     &__previewWrapper {

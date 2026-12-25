@@ -47,12 +47,9 @@
 .primary {
     background-color: var(--primary);
     color: var(--on-primary);
-    box-shadow: var(--button-shadow);
 
     &:hover:not(:disabled) {
         background-color: var(--primary-hover);
-        box-shadow: 0 0 24px var(--button-glow);
-        transform: translateY(-1px);
     }
 
     & a,

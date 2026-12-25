@@ -35,50 +35,17 @@ $card-accents: (
     -webkit-mask-image: $fade;
 }
 
-@mixin aurora-blob($color, $size, $top, $left) {
-    content: '';
-    position: absolute;
-    top: $top;
-    left: $left;
-    width: $size;
-    height: $size;
-    z-index: 0;
-    pointer-events: none;
-    border-radius: 50%;
-    background-color: $color;
-    filter: blur(120px);
-    opacity: 0.85;
-}
-
 .page {
     background-color: var(--background);
     overflow-x: hidden;
 }
 
-%gradient-text {
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: var(--alpha-clear);
-}
-
 .gradientText {
-    @extend %gradient-text;
-    background-image: linear-gradient(
-        100deg,
-        var(--primary) 10%,
-        var(--accent4) 50%,
-        var(--accent1) 90%
-    );
-    filter: drop-shadow(0 0 24px var(--hero-glow));
+    color: var(--primary);
 }
 
 .gradientTextWarm {
-    @extend %gradient-text;
-    background-image: linear-gradient(
-        100deg,
-        var(--accent2) 20%,
-        var(--accent3) 85%
-    );
+    color: var(--accent2);
 }
 
 .section {
@@ -131,10 +98,6 @@ $card-accents: (
         @include grid-floor(70%);
     }
 
-    &::after {
-        @include aurora-blob(var(--hero-aurora-primary), 520px, -120px, 8%);
-    }
-
     & > div {
         position: relative;
         z-index: 1;
@@ -182,16 +145,6 @@ $card-accents: (
         width: 100%;
         gap: 5em;
         position: relative;
-
-        &::before {
-            @include aurora-blob(var(--hero-aurora-secondary), 420px, 30%, 55%);
-            z-index: -1;
-        }
-
-        &::after {
-            @include aurora-blob(var(--hero-aurora-tertiary), 360px, 55%, -5%);
-            z-index: -1;
-        }
 
         padding: 4em;
         box-sizing: border-box;
@@ -586,15 +539,9 @@ $card-accents: (
             --card-accent: var(--primary);
             --card-accent-tint: var(--primary-active);
             background-color: var(--surface);
-            --card-accent-offset: color-mix(
-                in srgb,
-                var(--card-accent) 40%,
-                var(--alpha-clear)
-            );
-            box-shadow: 6px 6px 0 0 var(--border-color),
-                10px 10px 0 0 var(--card-accent-offset);
             border: 1px solid var(--border-color);
-            transition: transform var(--transition), box-shadow var(--transition);
+            border-top: 3px solid var(--card-accent);
+            transition: border-color var(--transition);
             display: flex;
             flex-direction: column;
             border-radius: var(--border-radius);
@@ -602,9 +549,7 @@ $card-accents: (
             height: inherit;
 
             &:hover {
-                transform: translate(-2px, -2px);
-                box-shadow: 8px 8px 0 0 var(--border-color),
-                    13px 13px 0 0 var(--card-accent-offset);
+                border-color: var(--card-accent);
             }
 
             & > span {
@@ -689,13 +634,9 @@ $card-accents: (
             background-color: var(--surface);
             border: 1px solid var(--border-color);
             border-radius: var(--border-radius);
-            box-shadow: var(--box-shadow);
-            transition: transform var(--transition), box-shadow var(--transition),
-                border-color var(--transition);
+            transition: border-color var(--transition);
 
             &:hover {
-                transform: translateY(-3px);
-                box-shadow: var(--box-shadow-hover);
                 border-color: var(--card-accent);
             }
 
@@ -797,16 +738,8 @@ $card-accents: (
         @include grid-floor(80%);
     }
 
-    &::after {
-        @include aurora-blob(var(--hero-aurora-tertiary), 380px, 10%, 55%);
-    }
-
     & h2 {
         margin-bottom: 0.5em;
-    }
-
-    & button {
-        box-shadow: 0 20px 40px var(--pop-shadow);
     }
 
     &__inner {
