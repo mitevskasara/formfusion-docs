@@ -43,14 +43,23 @@ for (const path of walk(ROOT)) {
     if (ALLOWED_FILES.has(file)) continue;
     const isStyle = STYLE_FILE.test(file);
     if (!isStyle && !SCRIPT_FILE.test(file)) continue;
+    let inStyleObject = false;
     readFileSync(path, 'utf8')
         .split('\n')
         .forEach((line, index) => {
-            const code = line.replace(/\/\/.*$|\/\*.*?\*\//g, '');
+            const code = line.replace(/(^|\s)\/\/.*$|\/\*.*?\*\//g, '$1');
+            const opensStyle = /style=\{\{/.test(code);
             const hit = isStyle
                 ? RAW_COLOR.test(code)
-                : /style=\{\{/.test(code) && INLINE_STYLE_COLOR.test(code);
+                : (opensStyle || inStyleObject) &&
+                  INLINE_STYLE_COLOR.test(code);
             if (hit) problems.push(`${file}:${index + 1}: ${line.trim()}`);
+            if (!isStyle) {
+                const closesStyle = /\}\}/.test(
+                    opensStyle ? code.split(/style=\{\{/)[1] : code
+                );
+                inStyleObject = (opensStyle || inStyleObject) && !closesStyle;
+            }
         });
 }
 

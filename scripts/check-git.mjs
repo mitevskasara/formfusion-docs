@@ -88,12 +88,15 @@ const stagedFileProblems = () =>
                 `${file} must never be committed (generated, secret or local).`
         );
 
+/** A detached HEAD (mid-rebase, bisect) has no branch name to check. */
+const currentBranchProblems = () => {
+    const branch = git('rev-parse', '--abbrev-ref', 'HEAD');
+    return branch === 'HEAD' ? [] : branchProblems(branch);
+};
+
 const commands = {
     'commit-msg': ([file]) => commitMessageProblems(readFileSync(file, 'utf8')),
-    'pre-commit': () => [
-        ...branchProblems(git('rev-parse', '--abbrev-ref', 'HEAD')),
-        ...stagedFileProblems()
-    ],
+    'pre-commit': () => [...currentBranchProblems(), ...stagedFileProblems()],
     branch: ([branch = git('rev-parse', '--abbrev-ref', 'HEAD')]) =>
         branchProblems(branch),
     range: ([base, head]) =>
