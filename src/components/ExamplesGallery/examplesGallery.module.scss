@@ -30,3 +30,15 @@
         grid-template-columns: 1fr;
     }
 }
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1em;
+    margin-top: 3em;
+    padding-top: 1.5em;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}

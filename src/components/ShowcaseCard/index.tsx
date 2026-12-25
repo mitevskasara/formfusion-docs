@@ -1,31 +1,41 @@
-import Typography from '@/components/Typography';
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
+import Typography from '@/components/Typography';
+import ShowcaseFrame from '@/components/ShowcaseFrame';
 
 import { download } from '@/utils/general';
 import { ShowcaseItem } from '@/data/showcaseExamples';
 
 import classes from './showcaseCard.module.scss';
 
-const ShowcaseCard = ({
-    slug,
-    title,
-    description,
-    Component,
-    code,
-    fileName
-}: ShowcaseItem) => {
-    const onDownload = () => download(code, fileName);
+interface ShowcaseCardProps {
+    example: ShowcaseItem;
+    code: string;
+}
+
+const ShowcaseCard = ({ example, code }: ShowcaseCardProps) => {
+    const { slug, title, description, fileName, Component } = example;
+    const previewRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        previewRef.current?.setAttribute('inert', '');
+    }, []);
 
     return (
-        <div className={classes.card}>
-            <div className={classes.card__previewWrapper}>
+        <article className={classes.card}>
+            <div
+                ref={previewRef}
+                className={classes.card__previewWrapper}
+                aria-hidden="true">
                 <div className={classes.card__previewScale}>
-                    <Component />
+                    <ShowcaseFrame>
+                        <Component />
+                    </ShowcaseFrame>
                 </div>
                 <div className={classes.card__fade} />
             </div>
             <div className={classes.card__body}>
-                <Typography variant="heading6" htmlElement="h3" margin={false}>
+                <Typography variant="heading6" htmlElement="h2" margin={false}>
                     {title}
                 </Typography>
                 <Typography
@@ -37,19 +47,20 @@ const ShowcaseCard = ({
                 <div className={classes.card__actions}>
                     <Link
                         href={`/examples/${slug}`}
-                        target="_blank"
-                        className={classes.card__view}>
+                        className={classes.card__view}
+                        aria-label={`View the ${title.toLowerCase()}`}>
                         View full form
                     </Link>
                     <button
                         type="button"
-                        onClick={onDownload}
-                        className={classes.card__download}>
+                        onClick={() => download(code, fileName)}
+                        className={classes.card__download}
+                        aria-label={`Download the ${title.toLowerCase()} source`}>
                         Download source
                     </button>
                 </div>
             </div>
-        </div>
+        </article>
     );
 };
 

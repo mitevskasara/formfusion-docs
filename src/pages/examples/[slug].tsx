@@ -5,23 +5,27 @@ import Header from '@/components/Header';
 import LPFooter from '@/components/LPFooter';
 import Link from '@/components/Link';
 import ShowcaseExample from '@/components/ShowcaseExample';
+import ShowcaseFrame from '@/components/ShowcaseFrame';
 
 import EXAMPLES, { getExampleBySlug } from '@/data/showcaseExamples';
 import META_DATA, { SITE_URL } from '@/constants/metaData';
 import { download } from '@/utils/general';
+import { readExampleSource } from '@/utils/server/exampleSource';
+import { GetStaticProps } from 'next';
 
 import classes from './example.module.scss';
 
 interface IExampleProps {
     slug: string;
+    code: string;
 }
 
-const ExamplePage = ({ slug }: IExampleProps) => {
+const ExamplePage = ({ slug, code }: IExampleProps) => {
     const example = getExampleBySlug(slug);
 
     if (!example) return null;
 
-    const { title, description, Component, code, fileName } = example;
+    const { title, description, Component, fileName } = example;
 
     return (
         <>
@@ -62,7 +66,9 @@ const ExamplePage = ({ slug }: IExampleProps) => {
                     </button>
                 </div>
                 <ShowcaseExample code={code}>
-                    <Component />
+                    <ShowcaseFrame>
+                        <Component />
+                    </ShowcaseFrame>
                 </ShowcaseExample>
             </div>
             <LPFooter />
@@ -77,16 +83,19 @@ export async function getStaticPaths() {
     };
 }
 
-export async function getStaticProps({ params }: any) {
-    const example = getExampleBySlug(params.slug);
+export const getStaticProps: GetStaticProps<IExampleProps> = async ({
+    params
+}) => {
+    const slug = String(params?.slug);
+    const example = getExampleBySlug(slug);
 
     if (!example) {
         return { notFound: true };
     }
 
     return {
-        props: { slug: params.slug }
+        props: { slug, code: readExampleSource(example.fileName) }
     };
-}
+};
 
 export default ExamplePage;
