@@ -12,9 +12,11 @@
         "format": "prettier --write .",
         "check-format": "prettier --check .",
         "check-branch": "node scripts/check-git.mjs branch",
-        "verify": "npm run lint && npm run typecheck && npm run check-format && npm run check-colors && npm run build",
+        "verify": "npm run lint && npm run typecheck && npm run check-format && npm run check-colors && npm run check-sitemap && npm run build",
         "prepare": "git rev-parse --git-dir > /dev/null 2>&1 && git config core.hooksPath .githooks || true",
-        "check-colors": "node scripts/check-colors.mjs"
+        "check-colors": "node scripts/check-colors.mjs",
+        "sitemap": "node scripts/generate-sitemap.mjs",
+        "check-sitemap": "node scripts/generate-sitemap.mjs --check"
     },
     "dependencies": {
         "@formfusion/iban": "^1.0.5",
