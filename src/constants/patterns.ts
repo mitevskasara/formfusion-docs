@@ -15,7 +15,7 @@ const patterns = {
     charactersRange: {
         info: 'Enter a text to test. For example:',
         correct: '<span>Medium</span> is valid (between 4 and 8 characters)',
-        incorrect: '<span>Short</span> is not valid (less than 4 characters)',
+        incorrect: '<span>Hi</span> is not valid (less than 4 characters)',
         description:
             'Validation rule for character length within a range (4 to 8 characters)'
     },
@@ -27,8 +27,8 @@ const patterns = {
     },
     maxLetters: {
         info: 'Enter a text to test. For example:',
-        correct: '<span>AlphaBeta</span> is valid (at most 5 letters)',
-        incorrect: '<span>ABCD123</span> is not valid (more than 5 letters)',
+        correct: '<span>Alpha12</span> is valid (at most 5 letters)',
+        incorrect: '<span>ABCDEF1</span> is not valid (more than 5 letters)',
         description:
             'Validation rule for maximum number of letters (5 or fewer)'
     },
@@ -40,10 +40,10 @@ const patterns = {
     },
     contains: {
         info: "Enter a text to test. For example, if used for the string 'test'",
-        correct: '<span>tes</span>',
+        correct: '<span>my test value</span>',
         incorrect: '<span>abcd</span>',
         description:
-            'Validation rule used to check if the input value is contained in a given string.'
+            'Validation rule used to check if the input value contains a given string.'
     },
     equals: {
         info: "Enter a text to test. For example, if used for the string 'test'",
@@ -93,11 +93,14 @@ const patterns = {
         description: 'Used for fields for editing a url'
     },
     tel: {
-        info: 'Enter a valid/invalid phone numnber to test. A valid phone number should start with +following the country prefix of max 4 digits, a space and the phone number of max 10 characters. For example:',
+        info:
+            'Enter a valid/invalid phone number to test. A valid phone number has 7 to 15 digits, an optional leading ' +
+            ', and may use spaces, dots, hyphens or parentheses between digits. For example:',
         correct: '<span>+1 1234567890</span> is a valid phone number',
-        incorrect: '<span>1234567890</span> is not a valid phone number',
+        incorrect:
+            '<span>12-34</span> is not a valid phone number (too few digits)',
         description:
-            "Used for fields for editing a telephone number.A valid phone number should start with a '+' following the country prefix of max 4 digits, a space and the phone number of max 10 characters"
+            "Used for fields for editing a telephone number. A valid phone number has 7 to 15 digits, an optional leading '+', and may use spaces, dots, hyphens or parentheses between digits."
     },
     alphanumeric: {
         info: 'Used for restricting a input to contain only letters or numbers. For example:',
@@ -140,11 +143,11 @@ const patterns = {
             "Used for validating boolean values. A boolean value is considered valid if it matches 'true,' 'false,' 'yes,' 'no,' '1,' or '0.'"
     },
     hexadecimal: {
-        info: "Enter a valid/invalid hexadecimal color code to test. A valid hexadecimal color code should start with '#' and followed by six valid hexadecimal characters. For example:",
-        correct: '<span>#1a2b3c</span> is a valid hexadecimal color code.',
-        incorrect: '<span>12G456</span> is not a valid hexadecimal color code.',
+        info: "Enter a valid/invalid hexadecimal value to test. A valid value uses the digits 0-9 and uppercase letters A-F, with an optional '0x' or '0h' prefix. For example:",
+        correct: '<span>0x1A2B3C</span> is a valid hexadecimal value.',
+        incorrect: '<span>12G456</span> is not a valid hexadecimal value.',
         description:
-            "Used for validating hexadecimal color codes. A valid hexadecimal color code starts with '#' and is followed by six valid hexadecimal characters."
+            "Used for validating hexadecimal values made of the digits 0-9 and uppercase letters A-F, with an optional '0x' or '0h' prefix. For color codes, use hexColor."
     },
     username: {
         info: 'Enter a valid/invalid username to test. A valid username usually contains alphanumeric characters, @, _, or - but not spaces. For example:',
@@ -206,13 +209,13 @@ const patterns = {
             "Used for validating Discover credit card numbers. A Discover credit card number is considered valid if it consists of 16 digits and starts with '6011' or '65', followed by 12 to 15 additional digits."
     },
     creditCardNumberJbc: {
-        info: "Enter a valid/invalid JCB credit card number to test. A valid JCB credit card number consists of 16 digits starting with '2131', '1800', or '35', followed by 11 additional digits. For example:",
+        info: "Enter a valid/invalid JCB credit card number to test. A valid JCB credit card number has 15 digits starting with '2131' or '1800', or 16 digits starting with '35'. For example:",
         correct:
-            '<span>2131123456789012345</span> is a valid JCB credit card number.',
+            '<span>3528123456789012</span> is a valid JCB credit card number.',
         incorrect:
             '<span>1234567890123456</span> is not a valid JCB credit card number.',
         description:
-            "Used for validating JCB credit card numbers. A JCB credit card number is considered valid if it consists of 16 digits and starts with '2131', '1800', or '35', followed by 11 additional digits."
+            "Used for validating JCB credit card numbers. A JCB credit card number is considered valid if it has 15 digits starting with '2131' or '1800', or 16 digits starting with '35'."
     },
     creditCardNumberMastercard: {
         info: "Enter a valid/invalid MasterCard credit card number to test. A valid MasterCard credit card number consists of 16 digits starting with '51' to '55' or starts with '2221' to '2720', followed by 12 additional digits. For example:",
@@ -328,7 +331,7 @@ const patterns = {
     },
     base32: {
         info: 'Enter a valid/invalid Base32 string to test. A valid Base32 string contains characters from the set [A-Z2-7]+=*. For example:',
-        correct: '<span>ABCDE123===</span> is a valid Base32 string.',
+        correct: '<span>ABCDE234===</span> is a valid Base32 string.',
         incorrect: '<span>1234567890</span> is not a valid Base32 string.',
         description:
             'Used for validating Base32 strings. A Base32 string is considered valid if it contains characters from the set [A-Z2-7]+=*.'
@@ -349,7 +352,7 @@ const patterns = {
     },
     bic: {
         info: 'Enter a valid/invalid Bank Identifier Code (BIC) to test. A valid BIC consists of 8 or 11 alphanumeric characters. For example:',
-        correct: '<span>ABCD1234</span> is a valid BIC.',
+        correct: '<span>DEUTDEFF500</span> is a valid BIC.',
         incorrect: '<span>12345$%^</span> is not a valid BIC.',
         description:
             'Used for validating Bank Identifier Codes (BIC). A BIC is considered valid if it consists of 8 or 11 alphanumeric characters.'
@@ -405,9 +408,9 @@ const patterns = {
             'Used for validating EAN-14. An EAN-14 is considered valid if it consists of 14 digits.'
     },
     ethAddress: {
-        info: "Enter a valid/invalid Ethereum address to test. A valid Ethereum address starts with '0x' followed by 40 hexadecimal characters. For example:",
+        info: "Enter a valid/invalid Ethereum address to test. A valid Ethereum address starts with '0x' followed by 40 lowercase hexadecimal characters. For example:",
         correct:
-            '<span>0x1a2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0t</span> is a valid Ethereum address.',
+            '<span>0x1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b</span> is a valid Ethereum address.',
         incorrect:
             '<span>0xGHIJKL1234567890</span> is not a valid Ethereum address.',
         description:
@@ -431,8 +434,7 @@ const patterns = {
     hsl: {
         info: "Enter a valid/invalid HSL color code to test. A valid HSL color code follows the format 'hsla?(H,S%,L%,A?)'. For example:",
         correct: '<span>hsl(180,50%,50%)</span> is a valid HSL color code.',
-        incorrect:
-            '<span>hsla(360,75%,100%)</span> is not a valid HSL color code.',
+        incorrect: '<span>hsl(180,50,50)</span> is not a valid HSL color code.',
         description:
             'Used for validating HSL color codes. An HSL color code is considered valid if it follows the specified format.'
     },
@@ -440,7 +442,7 @@ const patterns = {
         info: "Enter a valid/invalid HSL color code to test. A valid HSL color code follows the format 'hsla?(H,S%,L%,A?)' with commas. For example:",
         correct: '<span>hsla(180,50%,50%)</span> is a valid HSL color code.',
         incorrect:
-            '<span>hsla(360,75%,100%)</span> is not a valid HSL color code.',
+            '<span>hsla(180 50% 50%)</span> is not a valid HSL color code.',
         description:
             'Used for validating HSL color codes. An HSL color code is considered valid if it follows the specified format with commas.'
     },
@@ -448,7 +450,7 @@ const patterns = {
         info: "Enter a valid/invalid HSL color code to test. A valid HSL color code follows the format 'hsla?(H S% L% A?)' with spaces. For example:",
         correct: '<span>hsla(180 50% 50%)</span> is a valid HSL color code.',
         incorrect:
-            '<span>hsla(360 75% 100%)</span> is not a valid HSL color code.',
+            '<span>hsla(180,50%,50%)</span> is not a valid HSL color code.',
         description:
             'Used for validating HSL color codes. An HSL color code is considered valid if it follows the specified format with spaces.'
     },
@@ -460,24 +462,24 @@ const patterns = {
             'Used for validating International Mobile Equipment Identity (IMEI) numbers. An IMEI is considered valid if it consists of 15 digits.'
     },
     imeiHyphen: {
-        info: "Enter a valid/invalid IMEI with hyphens to test. A valid IMEI with hyphens consists of 15 digits in the format '12-345-678-901-234'. For example:",
+        info: "Enter a valid/invalid IMEI with hyphens to test. A valid IMEI with hyphens consists of 15 digits in the format '12-345678-901234-5'. For example:",
         correct:
-            '<span>12-345-678-901-234</span> is a valid IMEI with hyphens.',
+            '<span>35-209900-176148-1</span> is a valid IMEI with hyphens.',
         incorrect:
             '<span>123456789012345</span> is not a valid IMEI with hyphens.',
         description:
-            "Used for validating IMEI numbers with hyphens. An IMEI with hyphens is considered valid if it consists of 15 digits in the '12-345-678-901-234' format."
+            "Used for validating IMEI numbers with hyphens. An IMEI with hyphens is considered valid if it consists of 15 digits in the '12-345678-901234-5' format."
     },
     isbn10: {
         info: "Enter a valid/invalid ISBN-10 to test. A valid ISBN-10 consists of 9 digits followed by a digit or 'X'. For example:",
         correct: '<span>1234567890</span> is a valid ISBN-10.',
-        incorrect: '<span>123456789X</span> is not a valid ISBN-10.',
+        incorrect: '<span>123456789A</span> is not a valid ISBN-10.',
         description:
             "Used for validating ISBN-10. An ISBN-10 is considered valid if it consists of 9 digits followed by a digit or 'X'."
     },
     isbn13: {
         info: 'Enter a valid/invalid ISBN-13 to test. A valid ISBN-13 consists of 13 digits. For example:',
-        correct: '<span>1234567890123</span> is a valid ISBN-13.',
+        correct: '<span>9781234567897</span> is a valid ISBN-13.',
         incorrect: '<span>1234567890123456</span> is not a valid ISBN-13.',
         description:
             'Used for validating ISBN-13. An ISBN-13 is considered valid if it consists of 13 digits.'
@@ -491,7 +493,7 @@ const patterns = {
     },
     isrc: {
         info: 'Enter a valid/invalid International Standard Recording Code (ISRC) to test. A valid ISRC consists of two uppercase letters, three alphanumeric characters, and five digits. For example:',
-        correct: '<span>US-ABC12-34567</span> is a valid ISRC.',
+        correct: '<span>USABC1234567</span> is a valid ISRC.',
         incorrect: '<span>1234567890123456</span> is not a valid ISRC.',
         description:
             'Used for validating International Standard Recording Codes (ISRC). An ISRC is considered valid if it consists of the specified format.'
