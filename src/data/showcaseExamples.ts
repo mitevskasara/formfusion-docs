@@ -26,6 +26,30 @@ import PizzaOrderForm from '@/examples/PizzaOrderForm';
 import SubscriptionPlanForm from '@/examples/SubscriptionPlanForm';
 import BackInStockForm from '@/examples/BackInStockForm';
 import WholesaleInquiryForm from '@/examples/WholesaleInquiryForm';
+import BankTransferForm from '@/examples/BankTransferForm';
+import CryptoWalletForm from '@/examples/CryptoWalletForm';
+import LoanApplicationForm from '@/examples/LoanApplicationForm';
+import TaxDetailsForm from '@/examples/TaxDetailsForm';
+import InvoiceForm from '@/examples/InvoiceForm';
+import ExpenseReportForm from '@/examples/ExpenseReportForm';
+import HotelBookingForm from '@/examples/HotelBookingForm';
+import FlightSearchForm from '@/examples/FlightSearchForm';
+import RestaurantReservationForm from '@/examples/RestaurantReservationForm';
+import EventRegistrationForm from '@/examples/EventRegistrationForm';
+import AppointmentBookingForm from '@/examples/AppointmentBookingForm';
+import PatientIntakeForm from '@/examples/PatientIntakeForm';
+import JobApplicationForm from '@/examples/JobApplicationForm';
+import BugReportForm from '@/examples/BugReportForm';
+import SupportTicketForm from '@/examples/SupportTicketForm';
+import FeedbackSurveyForm from '@/examples/FeedbackSurveyForm';
+import WebhookForm from '@/examples/WebhookForm';
+import ServerConfigForm from '@/examples/ServerConfigForm';
+import ColorThemeForm from '@/examples/ColorThemeForm';
+import RepositoryForm from '@/examples/RepositoryForm';
+import CourseEnrollmentForm from '@/examples/CourseEnrollmentForm';
+import LibraryReservationForm from '@/examples/LibraryReservationForm';
+import VolunteerSignupForm from '@/examples/VolunteerSignupForm';
+import PropertyInquiryForm from '@/examples/PropertyInquiryForm';
 
 export interface ShowcaseItem {
     slug: string;
@@ -245,6 +269,198 @@ const EXAMPLES: ShowcaseItem[] = [
             'A business inquiry with a masked EIN, a company website and a volume Select.',
         fileName: 'WholesaleInquiryForm.tsx',
         Component: WholesaleInquiryForm
+    },
+    {
+        slug: 'bank-transfer',
+        title: 'Bank transfer form',
+        description:
+            "An IBAN pattern that follows the recipient's country with @formfusion/iban, plus BIC and currency validation.",
+        fileName: 'BankTransferForm.tsx',
+        Component: BankTransferForm
+    },
+    {
+        slug: 'crypto-wallet-address',
+        title: 'Crypto wallet address form',
+        description:
+            'Switches between the built-in Bitcoin and Ethereum address types based on the selected network.',
+        fileName: 'CryptoWalletForm.tsx',
+        Component: CryptoWalletForm
+    },
+    {
+        slug: 'loan-application',
+        title: 'Loan application form',
+        description:
+            'Range and step messages on the loan amount, a masked SSN and a currency field for annual income.',
+        fileName: 'LoanApplicationForm.tsx',
+        Component: LoanApplicationForm
+    },
+    {
+        slug: 'tax-details',
+        title: 'Tax details form',
+        description:
+            'Country-specific TIN and VAT patterns from @formfusion/tin and @formfusion/vat, with a VAT field shown only when needed.',
+        fileName: 'TaxDetailsForm.tsx',
+        Component: TaxDetailsForm
+    },
+    {
+        slug: 'invoice',
+        title: 'Invoice form',
+        description:
+            'A masked invoice number with a custom pattern, a due date that has to be in the future and an amount with cents.',
+        fileName: 'InvoiceForm.tsx',
+        Component: InvoiceForm
+    },
+    {
+        slug: 'expense-report',
+        title: 'Expense report form',
+        description:
+            "A purchase date that can't be in the future, a required receipt upload and a business purpose with a minimum length.",
+        fileName: 'ExpenseReportForm.tsx',
+        Component: ExpenseReportForm
+    },
+    {
+        slug: 'hotel-booking',
+        title: 'Hotel booking form',
+        description:
+            "Check-out can't be before check-in: its minimum date follows the check-in value from useForm.",
+        fileName: 'HotelBookingForm.tsx',
+        Component: HotelBookingForm
+    },
+    {
+        slug: 'flight-search',
+        title: 'Flight search form',
+        description:
+            "Three-letter airport codes built with combine.and, and a destination that can't equal the departure.",
+        fileName: 'FlightSearchForm.tsx',
+        Component: FlightSearchForm
+    },
+    {
+        slug: 'restaurant-reservation',
+        title: 'Restaurant reservation form',
+        description:
+            'Opening hours enforced with time min, max and 15-minute steps, each with its own message.',
+        fileName: 'RestaurantReservationForm.tsx',
+        Component: RestaurantReservationForm
+    },
+    {
+        slug: 'event-registration',
+        title: 'Event registration form',
+        description:
+            'A required ticket radio group, a multiple Select for dietary needs and a badge name with a length limit.',
+        fileName: 'EventRegistrationForm.tsx',
+        Component: EventRegistrationForm
+    },
+    {
+        slug: 'appointment-booking',
+        title: 'Appointment booking form',
+        description:
+            'A service Select with date and time fields limited to opening hours in half-hour slots.',
+        fileName: 'AppointmentBookingForm.tsx',
+        Component: AppointmentBookingForm
+    },
+    {
+        slug: 'patient-intake',
+        title: 'Patient intake form',
+        description:
+            "A date of birth that can't be in the future, an insurance Select and a required confirmation.",
+        fileName: 'PatientIntakeForm.tsx',
+        Component: PatientIntakeForm
+    },
+    {
+        slug: 'job-application',
+        title: 'Job application form',
+        description:
+            'A LinkedIn URL checked with startsWith, a PDF upload and a cover letter with minimum and maximum length.',
+        fileName: 'JobApplicationForm.tsx',
+        Component: JobApplicationForm
+    },
+    {
+        slug: 'bug-report',
+        title: 'Bug report form',
+        description:
+            'Severity and affected browsers as Selects, an optional URL and reproduction steps with a minimum length.',
+        fileName: 'BugReportForm.tsx',
+        Component: BugReportForm
+    },
+    {
+        slug: 'support-ticket',
+        title: 'Support ticket form',
+        description:
+            'An optional account ID validated with the uuid type and a required priority radio group.',
+        fileName: 'SupportTicketForm.tsx',
+        Component: SupportTicketForm
+    },
+    {
+        slug: 'feedback-survey',
+        title: 'Feedback survey form',
+        description:
+            'A 0 to 10 recommendation score whose follow-up question changes with the answer.',
+        fileName: 'FeedbackSurveyForm.tsx',
+        Component: FeedbackSurveyForm
+    },
+    {
+        slug: 'webhook-settings',
+        title: 'Webhook settings form',
+        description:
+            'An https-only endpoint built with combine.and, event subscriptions and a long signing secret.',
+        fileName: 'WebhookForm.tsx',
+        Component: WebhookForm
+    },
+    {
+        slug: 'server-configuration',
+        title: 'Server configuration form',
+        description:
+            'A hostname with the fqdn type, an IPv4 or IPv6 address with combine.or, and the port type.',
+        fileName: 'ServerConfigForm.tsx',
+        Component: ServerConfigForm
+    },
+    {
+        slug: 'color-theme',
+        title: 'Color theme form',
+        description:
+            'The hex-color type with a live button preview that reads the form state through useFormState.',
+        fileName: 'ColorThemeForm.tsx',
+        Component: ColorThemeForm
+    },
+    {
+        slug: 'new-repository',
+        title: 'New repository form',
+        description:
+            'A custom regex combined with notExistIn to reject reserved names, plus visibility and license choices.',
+        fileName: 'RepositoryForm.tsx',
+        Component: RepositoryForm
+    },
+    {
+        slug: 'course-enrollment',
+        title: 'Course enrollment form',
+        description:
+            'A masked student ID, a term Select and a multiple Select for courses that submits an array.',
+        fileName: 'CourseEnrollmentForm.tsx',
+        Component: CourseEnrollmentForm
+    },
+    {
+        slug: 'library-reservation',
+        title: 'Library reservation form',
+        description:
+            'A 10-digit card number and an ISBN field that accepts ISBN-10 or ISBN-13 with combine.or.',
+        fileName: 'LibraryReservationForm.tsx',
+        Component: LibraryReservationForm
+    },
+    {
+        slug: 'volunteer-signup',
+        title: 'Volunteer signup form',
+        description:
+            'A minimum age with its own message, plus availability and skills as multiple Selects.',
+        fileName: 'VolunteerSignupForm.tsx',
+        Component: VolunteerSignupForm
+    },
+    {
+        slug: 'property-inquiry',
+        title: 'Property inquiry form',
+        description:
+            'A UK postcode from @formfusion/postcodes, a budget in pounds and a multiple Select for property types.',
+        fileName: 'PropertyInquiryForm.tsx',
+        Component: PropertyInquiryForm
     }
 ];
 
