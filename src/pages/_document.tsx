@@ -1,7 +1,6 @@
 import Document, { Html, Head, Main, NextScript } from 'next/document';
 import Script from 'next/script';
 import { themeInitScript, themeStylesheet } from '@/core/themeCss';
-import { SITE_URL } from '@/constants/metaData';
 
 export default class MyDocument extends Document {
     render() {
@@ -52,41 +51,6 @@ export default class MyDocument extends Document {
                             }}
                         />
                     )}
-                    <script
-                        type="application/ld+json"
-                        dangerouslySetInnerHTML={{
-                            __html: `{
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "FormFusion",
-              "item": "${SITE_URL}/docs"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Getting started",
-              "item": "${SITE_URL}/docs"
-            },
-            {
-              "@type": "ListItem",
-              "position": 3,
-              "name": "API",
-              "item": "${SITE_URL}/docs/api/form"
-            },
-            {
-              "@type": "ListItem",
-              "position": 4,
-              "name": "Integrations",
-              "item": "${SITE_URL}/docs/integrations/mui"
-            }
-          ]
-        }`
-                        }}
-                    />
                     <style
                         id="theme-vars"
                         dangerouslySetInnerHTML={{ __html: themeStylesheet }}

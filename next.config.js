@@ -95,6 +95,16 @@ const nextConfig = {
                 permanent: true
             },
             {
+                source: '/docs/v1/api',
+                destination: '/docs/v1/api/form',
+                permanent: true
+            },
+            {
+                source: '/docs/v1/integrations',
+                destination: '/docs/v1/integrations/mui',
+                permanent: true
+            },
+            {
                 source: '/docs/api/types',
                 destination: '/docs/api/validation',
                 permanent: true
