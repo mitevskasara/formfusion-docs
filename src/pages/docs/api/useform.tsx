@@ -12,7 +12,7 @@ import PropsTable from '@/components/PropsTable';
 import Code from '@/components/Code';
 import Property from '@/components/Property';
 
-import { USEFORM_USAGE } from '@/constants/examples';
+import { USEFORM_USAGE, USEFORMSTATE_USAGE } from '@/constants/examples';
 import ROUTES from '@/constants/routes';
 const useFormParams = require(`@/data/useform.json`);
 const config = require(`@/data/config.json`);
@@ -47,13 +47,12 @@ const UseForm = () => {
                     as values and errors. It&apos;s particularly valuable when
                     you opt for alternative Field components that differ from
                     FormFusion&apos;s&nbsp; default{' '}
-                    <Link href={`/${ROUTES.input}`}>Input</Link> and
-                    <Link href={`/${ROUTES.textarea}`}>
-                        &nbsp;Textarea&nbsp;
-                    </Link>
-                    components. With UseForm, you can tailor your form
-                    management to your specific needs, ensuring a flexible and
-                    adaptable solution for your web development projects.
+                    <Link href={`/${ROUTES.input}`}>Input</Link>,
+                    <Link href={`/${ROUTES.textarea}`}>&nbsp;Textarea</Link> and{' '}
+                    <Link href={`/${ROUTES.select}`}>Select</Link> components.
+                    With UseForm, you can tailor your form management to your
+                    specific needs, ensuring a flexible and adaptable solution
+                    for your web development projects.
                     <br />
                     <br />
                     In TypeScript, <b>useForm</b> also accepts an optional
@@ -91,6 +90,44 @@ const UseForm = () => {
                 </Typography>
                 <PropsTable data={config} />
                 <br />
+                <Typography variant="heading5" htmlElement="h3">
+                    Re-renders
+                </Typography>
+                <Typography variant="body1">
+                    <b>useForm</b> doesn&apos;t re-render your component while
+                    people type. Each field subscribes to its own value and
+                    error, and the component that calls <b>useForm</b>{' '}
+                    re-renders only for the state it reads during render:
+                    reading <code>config.errors</code> re-renders it when errors
+                    change, and reading nothing never re-renders it. In event
+                    handlers, read <code>config.values</code> freely. It always
+                    returns the current values and doesn&apos;t subscribe.
+                </Typography>
+                <br />
+                <Typography variant="heading5" htmlElement="h3">
+                    Reading part of the state with useFormState
+                </Typography>
+                <Typography variant="body1">
+                    To show part of the form state elsewhere, use{' '}
+                    <b>useFormState(form, selector)</b>. The selector receives{' '}
+                    <code>values</code>, <code>errors</code> and{' '}
+                    <code>touched</code>, and the component re-renders only when
+                    the selected value changes. In this example the button
+                    re-renders only when the username goes from empty to filled,
+                    or back, not on every letter.
+                </Typography>
+                <br />
+                <Code language="javascript">{USEFORMSTATE_USAGE}</Code>
+                <br />
+                <Typography variant="body1">
+                    Return a plain value or <code>state.values</code> itself,
+                    never a new object or array, since a new object counts as a
+                    change on every update. To show many values live, such as a
+                    summary of the whole form, put{' '}
+                    <code>useFormState(form, (state) =&gt; state.values)</code>{' '}
+                    in a small component, so only that component re-renders.
+                </Typography>
+                <br />
                 <Flex
                     justifyContent="space-between"
                     alignItems="center"
@@ -117,7 +154,7 @@ const UseForm = () => {
                     {USEFORM_USAGE}
                 </Code>
             </Section>
-            <FooterNavigation url={`/${ROUTES.connect}`} title="Connect" />
+            <FooterNavigation url={`/${ROUTES.connect}`} title="useConnect" />
         </MainLayout>
     );
 };

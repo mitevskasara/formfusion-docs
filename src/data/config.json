@@ -6,28 +6,28 @@
             "name": "values",
             "type": "{ [field: string]: string }",
             "default": "",
-            "description": "This object encapsulates the data entered into the form fields. Each field key should correspond to the 'name' attribute of the associated form input.",
+            "description": "This object holds the current value of every field. Each key corresponds to the 'name' attribute of the field. Reading it during render subscribes the component to value changes; reading it in an event handler always returns the current values without subscribing.",
             "required": false
         },
         {
             "name": "errors",
             "type": "{ [field: string]: string }",
             "default": "",
-            "description": "This object contains error messages relating to to each field that has invalid data. Field keys should align with the 'name' attribute of each form input element.",
+            "description": "This object contains the error message of each field that has invalid data, keyed by the field's 'name' attribute. Reading it during render re-renders the component when errors change.",
             "required": false
         },
         {
             "name": "touched",
-            "type": "{ [field: string]: string }",
+            "type": "{ [field: string]: boolean }",
             "default": "",
-            "description": "This object records all fields that have been interacted with. Each field key should align with the 'name' attribute of the form input.",
+            "description": "This object records which fields have been interacted with, keyed by the field's 'name' attribute. Reading it during render re-renders the component when it changes.",
             "required": false
         },
         {
             "name": "setFieldValue",
-            "type": "(key: string, value: any) => void",
+            "type": "(key: string, value: unknown) => void",
             "default": "",
-            "description": "This function allows using custom form fields that are not using the Input or Textarea components",
+            "description": "Sets the value of a field by its name. Use it for custom fields that don't use the Input, Textarea or Select components.",
             "required": false
         },
         {
@@ -48,7 +48,7 @@
             "name": "onValidate",
             "type": "(e: React.ChangeEvent<HTMLInputElement>, customValidity?: CustomValidityValue) => void",
             "default": "",
-            "description": "Runs validation for the field that fired the change event, optionally with custom error messages keyed by validity state. The Input and Textarea components and useConnect call it for you, so you rarely need to call it directly.",
+            "description": "Runs validation for the field that fired the change event, optionally with custom error messages keyed by validity state. The Input, Textarea and Select components and useConnect call it for you, so you rarely need to call it directly.",
             "required": false
         }
     ]

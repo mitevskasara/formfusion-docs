@@ -55,6 +55,38 @@ const MyForm = () => {
 export default MyForm;
 `;
 
+export const USEFORMSTATE_USAGE = `import { Form, Input, useForm, useFormState } from 'formfusion';
+
+const SubmitButton = ({ form }) => {
+  const hasUsername = useFormState(
+    form,
+    (state) => state.values.username !== ''
+  );
+
+  return (
+    <button type="submit" disabled={!hasUsername}>
+      Submit
+    </button>
+  );
+};
+
+const MyForm = () => {
+  const config = useForm({
+    initialValues: { username: '' },
+    onSubmit: (values) => console.log(values)
+  });
+
+  return (
+    <Form config={config}>
+      <Input name="username" type="username" label="Username" required />
+      <SubmitButton form={config} />
+    </Form>
+  );
+};
+
+export default MyForm;
+`;
+
 export const FORM_USAGE = `import { Form, Input } from 'formfusion';
 import './App.css';
 
@@ -164,38 +196,6 @@ const MyForm = () => {
 export default MyForm;
 `;
 
-const MUI_USAGE = `import TextField from '@mui/material/TextField';
-import Button from '@mui/material/Button';
-import Grid from '@mui/material/Grid';
-import { Form, useForm, useConnect } from 'formfusion';
-
-const MyForm = () => {
-  const config = useForm({
-    onSubmit: (e) => {
-      console.log('Success ' + JSON.stringify(e));
-    },
-    validateOnChange: true,
-  });
-
-  return (
-    <Form config={config}>
-      <Grid container spacing={2}>
-        <Grid item xs={12}>
-          <TextField
-            inputProps={{
-              ...useConnect(config, 'alphabetic', undefined, { name: 'firstName' }),
-            }}
-            id="firstName"
-            name="firstName"
-            label="First name"
-            variant="outlined"
-            error={Boolean(config.errors.firstName)}
-            helperText={config.errors.firstName}
-          />
-        </Grid>
-        <Grid item xs={12}>
-          <Button type="submit" variant="contained">
-            Submit
 const SELECT_USAGE = `import { Form, Select } from "formfusion";
 import "./App.css";
 
@@ -237,6 +237,38 @@ const MyForm = () => {
 export default MyForm;
 `;
 
+const MUI_USAGE = `import TextField from '@mui/material/TextField';
+import Button from '@mui/material/Button';
+import Grid from '@mui/material/Grid';
+import { Form, useForm, useConnect } from 'formfusion';
+
+const MyForm = () => {
+  const config = useForm({
+    onSubmit: (e) => {
+      console.log('Success ' + JSON.stringify(e));
+    },
+    validateOnChange: true,
+  });
+
+  return (
+    <Form config={config}>
+      <Grid container spacing={2}>
+        <Grid item xs={12}>
+          <TextField
+            inputProps={{
+              ...useConnect(config, 'alphabetic', undefined, { name: 'firstName' }),
+            }}
+            id="firstName"
+            name="firstName"
+            label="First name"
+            variant="outlined"
+            error={Boolean(config.errors.firstName)}
+            helperText={config.errors.firstName}
+          />
+        </Grid>
+        <Grid item xs={12}>
+          <Button type="submit" variant="contained">
+            Submit
           </Button>
         </Grid>
       </Grid>
