@@ -1,3 +1,12 @@
 {
-    "extends": "next/core-web-vitals"
+    "extends": "next/core-web-vitals",
+    "rules": {
+        "no-restricted-syntax": [
+            "warn",
+            {
+                "selector": "TSAnyKeyword",
+                "message": "Don't use any: write the real type, or unknown and narrow it (AGENTS.md → TypeScript)."
+            }
+        ]
+    }
 }

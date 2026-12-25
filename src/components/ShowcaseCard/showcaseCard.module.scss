@@ -42,7 +42,7 @@ $preview-scale: 0.6;
         height: 60px;
         background: linear-gradient(
             to bottom,
-            transparent,
+            var(--alpha-clear),
             var(--input-background)
         );
     }
@@ -73,7 +73,7 @@ $preview-scale: 0.6;
             font-size: 14px;
             font-weight: 600;
             padding: 0.6em 0.8em;
-            border: 1px solid transparent;
+            border: 1px solid var(--alpha-clear);
             transition: background-color var(--transition),
                 border-color var(--transition), color var(--transition);
         }
@@ -89,7 +89,7 @@ $preview-scale: 0.6;
     }
 
     &__download {
-        background-color: transparent;
+        background-color: var(--alpha-clear);
         color: var(--text);
         border: 1px solid var(--border-color) !important;
 
