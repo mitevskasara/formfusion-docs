@@ -6,10 +6,10 @@ Built with [Next.js](https://nextjs.org) (pages router), TypeScript and SCSS mod
 
 ## The site
 
--   **`/`** — landing page for the library: feature overview, a live interactive form demo next to the equivalent source code, and links into the docs.
--   **`/docs`** — the documentation. Reference pages for the form components, hooks and validation rules (`/docs/api/*`), and guides for integrating with Material UI, Ant Design, Chakra UI and Reactstrap (`/docs/integrations/*`).
--   **`/playground`** — a full working example of the library, embedded from StackBlitz. It runs as a cross-origin isolated page (COOP/COEP headers on `/playground`, `corp=1` on the embed) because WebContainers require `SharedArrayBuffer`.
--   **`/api/subscribe`** — a serverless endpoint that signs visitors up to the newsletter.
+- **`/`** — landing page for the library: feature overview, a live interactive form demo next to the equivalent source code, and links into the docs.
+- **`/docs`** — the documentation. Reference pages for the form components, hooks and validation rules (`/docs/api/*`), and guides for integrating with Material UI, Ant Design, Chakra UI and Reactstrap (`/docs/integrations/*`).
+- **`/playground`** — a full working example of the library, embedded from StackBlitz. It runs as a cross-origin isolated page (COOP/COEP headers on `/playground`, `corp=1` on the embed) because WebContainers require `SharedArrayBuffer`.
+- **`/api/subscribe`** — a serverless endpoint that signs visitors up to the newsletter.
 
 The API and integration pages are statically generated from the JSON files in `src/data`, so component props, hook signatures and integration details live in one place. The examples shown on the page are powered by `formfusion` itself, and the UI is built on [corelabui](https://github.com/corelabui) components.
 
