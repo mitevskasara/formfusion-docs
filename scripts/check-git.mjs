@@ -15,7 +15,7 @@ const TYPES = [
 ];
 const HEADER = new RegExp(`^(${TYPES.join('|')})(\\([a-z0-9-]+\\))?!?: \\S`);
 const MAX_HEADER_LENGTH = 100;
-const CO_AUTHOR_TRAILER = /^\s*co-authored-by\s*:/i;
+const ATTRIBUTION_TRAILER = /^\s*(co-authored-by|claude-session)\s*:/i;
 const BRANCH = new RegExp(`^(${TYPES.join('|')})/[a-z0-9][a-z0-9.-]*$`);
 const NEVER_COMMITTED = [
     /^\.env(\..+)?$/,
@@ -39,10 +39,10 @@ const commitMessageProblems = (message) => {
         .split('\n');
     const header = lines[0] || '';
     const problems = lines
-        .filter((line) => CO_AUTHOR_TRAILER.test(line))
+        .filter((line) => ATTRIBUTION_TRAILER.test(line))
         .map(
             (line) =>
-                `"${line.trim()}": Co-authored-by trailers are not allowed. Remove the line.`
+                `"${line.trim()}": attribution trailers (Co-authored-by, Claude-Session) are not allowed. Remove the line.`
         );
     if (/^(Merge |Revert ")/.test(header)) return problems;
     if (!HEADER.test(header)) {

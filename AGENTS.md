@@ -53,7 +53,7 @@ The rules in this file are enforced wherever a check can do it. A failing check 
 | No `any`                                                        | ESLint `no-restricted-syntax` (warning; existing uses are legacy) |
 | Prettier formatting                                             | `check-format`, `.claude/hooks/after-edit.mjs`                    |
 | Conventional Commits with lowercase types                       | `commit-msg` hook, CI                                             |
-| No `Co-authored-by:` trailers in commit messages                | `commit-msg` hook, CI                                             |
+| No `Co-authored-by:` or `Claude-Session:` trailers in commits   | `commit-msg` hook, CI                                             |
 | `type/topic` branches, no commits on `main`                     | `pre-commit` hook, CI                                             |
 | Secrets, build output and local files are never committed       | `pre-commit` hook                                                 |
 | Agents' edits are formatted and linted immediately              | `.claude/hooks/after-edit.mjs`                                    |
@@ -126,7 +126,7 @@ All three follow `.claude/review-protocol.md`: they are read-only, they verify e
 
 ## Commits and branches
 
-Commits **must** follow [Conventional Commits](https://www.conventionalcommits.org/) with **lowercase** types: `type: short imperative description`, with no trailing period and an optional body. Older history uses free-form messages or capitalized types (`Fix:`, `Chore:`). Don't copy that style. Commit messages never contain a `Co-authored-by:` trailer, for people or for AI tools. Merge commits and git's default revert message are accepted as they are.
+Commits **must** follow [Conventional Commits](https://www.conventionalcommits.org/) with **lowercase** types: `type: short imperative description`, with no trailing period and an optional body. Older history uses free-form messages or capitalized types (`Fix:`, `Chore:`). Don't copy that style. Commit messages never contain attribution trailers such as `Co-authored-by:` (for people or AI tools) or `Claude-Session:`. Merge commits and git's default revert message are accepted as they are.
 
 | Type        | Use for                                        |
 | ----------- | ---------------------------------------------- |
