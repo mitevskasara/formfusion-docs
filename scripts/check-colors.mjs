@@ -29,7 +29,7 @@ const RAW_COLOR = new RegExp(
     'i'
 );
 const INLINE_STYLE_COLOR =
-    /(color|background|border|fill|stroke)\w*['"]?\s*[:=]\s*\{?['"`](?!var\()[^'"`]+['"`]/i;
+    /\b(color|background(color)?|border(\w*color)?|outline(color)?|fill|stroke)['"]?\s*[:=]\s*\{?['"`](?!var\()[^'"`]+['"`]/i;
 
 const walk = (dir) =>
     readdirSync(dir).flatMap((name) => {
