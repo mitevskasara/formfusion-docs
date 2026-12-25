@@ -26,7 +26,7 @@
         "@formfusion/vat": "^1.0.5",
         "@next/bundle-analyzer": "^13.5.11",
         "axios": "^1.6.2",
-        "formfusion": "^2.0.0",
+        "formfusion": "^2.1.0",
         "moment": "^2.31.0",
         "next": "^15.5.27",
         "prettier": "^2.8.8",
