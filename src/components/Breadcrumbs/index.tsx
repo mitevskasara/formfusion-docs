@@ -21,7 +21,7 @@ interface BreadcrumbsProps {
 const Breadcrumbs = ({ right }: BreadcrumbsProps) => {
     const router = useRouter();
 
-    const pathWithoutHash = router.asPath.split('#')[0];
+    const pathWithoutHash = router.asPath.split(/[?#]/)[0];
     const pathParts: string[] = pathWithoutHash.split('/').filter(Boolean);
     const crumbs = pathParts.map((part, index) => {
         const href = '/' + pathParts.slice(0, index + 1).join('/');
