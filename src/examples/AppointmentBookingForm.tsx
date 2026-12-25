@@ -1,6 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Form, Input, Select, Textarea } from 'formfusion';
 
+/** Formats a date as YYYY-MM-DD in the visitor's timezone, the format date inputs expect. */
+const toLocalDate = (date: Date) =>
+    [
+        date.getFullYear(),
+        String(date.getMonth() + 1).padStart(2, '0'),
+        String(date.getDate()).padStart(2, '0')
+    ].join('-');
+
 const SERVICES = [
     { value: 'haircut', label: 'Haircut (30 min)' },
     { value: 'color', label: 'Color (90 min)' },
@@ -11,7 +19,7 @@ const AppointmentBookingForm = () => {
     const [today, setToday] = useState<string>();
     const [booked, setBooked] = useState(false);
 
-    useEffect(() => setToday(new Date().toISOString().slice(0, 10)), []);
+    useEffect(() => setToday(toLocalDate(new Date())), []);
 
     return (
         <Form onSubmit={() => setBooked(true)} validateOnBlur className="form">
@@ -70,11 +78,11 @@ const AppointmentBookingForm = () => {
                 label="Anything we should know?"
                 rows={2}
             />
-            {booked && (
-                <div className="success" role="status">
-                    Appointment confirmed. We&apos;ll text you a reminder.
-                </div>
-            )}
+            <div className="success" role="status">
+                {booked && (
+                    <>Appointment confirmed. We&apos;ll text you a reminder.</>
+                )}
+            </div>
             <button type="submit">Book appointment</button>
         </Form>
     );

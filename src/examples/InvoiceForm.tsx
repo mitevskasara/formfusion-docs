@@ -1,6 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Form, Input, Select, Textarea } from 'formfusion';
 
+/** Formats a date as YYYY-MM-DD in the visitor's timezone, the format date inputs expect. */
+const toLocalDate = (date: Date) =>
+    [
+        date.getFullYear(),
+        String(date.getMonth() + 1).padStart(2, '0'),
+        String(date.getDate()).padStart(2, '0')
+    ].join('-');
+
 const CURRENCIES = [
     { value: 'usd', label: 'USD' },
     { value: 'eur', label: 'EUR' },
@@ -11,7 +19,7 @@ const InvoiceForm = () => {
     const [today, setToday] = useState<string>();
     const [created, setCreated] = useState('');
 
-    useEffect(() => setToday(new Date().toISOString().slice(0, 10)), []);
+    useEffect(() => setToday(toLocalDate(new Date())), []);
 
     return (
         <Form
@@ -70,11 +78,9 @@ const InvoiceForm = () => {
                 label="Notes for the client"
                 rows={2}
             />
-            {created && (
-                <div className="success" role="status">
-                    Invoice {created} created.
-                </div>
-            )}
+            <div className="success" role="status">
+                {created && <>Invoice {created} created.</>}
+            </div>
             <button type="submit">Create invoice</button>
         </Form>
     );

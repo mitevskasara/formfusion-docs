@@ -1,6 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Form, Input, Select, useForm } from 'formfusion';
 
+/** Formats a date as YYYY-MM-DD in the visitor's timezone, the format date inputs expect. */
+const toLocalDate = (date: Date) =>
+    [
+        date.getFullYear(),
+        String(date.getMonth() + 1).padStart(2, '0'),
+        String(date.getDate()).padStart(2, '0')
+    ].join('-');
+
 const ROOMS = [
     { value: 'standard', label: 'Standard room' },
     { value: 'deluxe', label: 'Deluxe room' },
@@ -16,7 +24,7 @@ const HotelBookingForm = () => {
         onSubmit: () => setBooked(true)
     });
 
-    useEffect(() => setToday(new Date().toISOString().slice(0, 10)), []);
+    useEffect(() => setToday(toLocalDate(new Date())), []);
 
     return (
         <Form config={config} className="form">
@@ -66,11 +74,9 @@ const HotelBookingForm = () => {
                 label="Email for the confirmation"
                 required
             />
-            {booked && (
-                <div className="success" role="status">
-                    Room reserved. Confirmation sent.
-                </div>
-            )}
+            <div className="success" role="status">
+                {booked && <>Room reserved. Confirmation sent.</>}
+            </div>
             <button type="submit">Check availability</button>
         </Form>
     );

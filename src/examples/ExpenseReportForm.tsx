@@ -1,6 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Form, Input, Select, Textarea } from 'formfusion';
 
+/** Formats a date as YYYY-MM-DD in the visitor's timezone, the format date inputs expect. */
+const toLocalDate = (date: Date) =>
+    [
+        date.getFullYear(),
+        String(date.getMonth() + 1).padStart(2, '0'),
+        String(date.getDate()).padStart(2, '0')
+    ].join('-');
+
 const CATEGORIES = [
     { value: 'travel', label: 'Travel' },
     { value: 'meals', label: 'Meals' },
@@ -12,7 +20,7 @@ const ExpenseReportForm = () => {
     const [today, setToday] = useState<string>();
     const [submitted, setSubmitted] = useState(false);
 
-    useEffect(() => setToday(new Date().toISOString().slice(0, 10)), []);
+    useEffect(() => setToday(toLocalDate(new Date())), []);
 
     return (
         <Form
@@ -65,11 +73,9 @@ const ExpenseReportForm = () => {
                 rows={2}
                 required
             />
-            {submitted && (
-                <div className="success" role="status">
-                    Expense submitted for approval.
-                </div>
-            )}
+            <div className="success" role="status">
+                {submitted && <>Expense submitted for approval.</>}
+            </div>
             <button type="submit">Submit expense</button>
         </Form>
     );

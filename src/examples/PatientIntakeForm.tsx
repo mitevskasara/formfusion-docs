@@ -1,6 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Form, Input, Select, Textarea } from 'formfusion';
 
+/** Formats a date as YYYY-MM-DD in the visitor's timezone, the format date inputs expect. */
+const toLocalDate = (date: Date) =>
+    [
+        date.getFullYear(),
+        String(date.getMonth() + 1).padStart(2, '0'),
+        String(date.getDate()).padStart(2, '0')
+    ].join('-');
+
 const INSURERS = [
     { value: 'none', label: 'No insurance' },
     { value: 'aetna', label: 'Aetna' },
@@ -12,7 +20,7 @@ const PatientIntakeForm = () => {
     const [today, setToday] = useState<string>();
     const [saved, setSaved] = useState(false);
 
-    useEffect(() => setToday(new Date().toISOString().slice(0, 10)), []);
+    useEffect(() => setToday(toLocalDate(new Date())), []);
 
     return (
         <Form onSubmit={() => setSaved(true)} validateOnBlur className="form">
@@ -72,11 +80,11 @@ const PatientIntakeForm = () => {
                 label="I confirm this information is accurate"
                 required
             />
-            {saved && (
-                <div className="success" role="status">
-                    Thanks. Your doctor will review this before your visit.
-                </div>
-            )}
+            <div className="success" role="status">
+                {saved && (
+                    <>Thanks. Your doctor will review this before your visit.</>
+                )}
+            </div>
             <button type="submit">Submit intake form</button>
         </Form>
     );

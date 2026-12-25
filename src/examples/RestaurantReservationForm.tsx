@@ -1,11 +1,19 @@
 import { useEffect, useState } from 'react';
 import { Form, Input, Textarea } from 'formfusion';
 
+/** Formats a date as YYYY-MM-DD in the visitor's timezone, the format date inputs expect. */
+const toLocalDate = (date: Date) =>
+    [
+        date.getFullYear(),
+        String(date.getMonth() + 1).padStart(2, '0'),
+        String(date.getDate()).padStart(2, '0')
+    ].join('-');
+
 const RestaurantReservationForm = () => {
     const [today, setToday] = useState<string>();
     const [reserved, setReserved] = useState('');
 
-    useEffect(() => setToday(new Date().toISOString().slice(0, 10)), []);
+    useEffect(() => setToday(toLocalDate(new Date())), []);
 
     return (
         <Form
@@ -66,11 +74,9 @@ const RestaurantReservationForm = () => {
                 placeholder="Allergies, high chair, anniversary…"
                 rows={2}
             />
-            {reserved && (
-                <div className="success" role="status">
-                    Table booked for {reserved}.
-                </div>
-            )}
+            <div className="success" role="status">
+                {reserved && <>Table booked for {reserved}.</>}
+            </div>
             <button type="submit">Book a table</button>
         </Form>
     );
