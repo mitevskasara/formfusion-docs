@@ -18,8 +18,8 @@ pre[class*='language-'] {
     -moz-hyphens: none;
     -ms-hyphens: none;
     hyphens: none;
-    background: var(--background-color);
-    color: var(--text-color);
+    background: var(--editor-background);
+    color: var(--editor-foreground);
 }
 
 pre > code[class*='language-'] {
@@ -31,7 +31,7 @@ pre[class*='language-'] ::-moz-selection,
 code[class*='language-']::-moz-selection,
 code[class*='language-'] ::-moz-selection {
     text-shadow: none;
-    background: var(--selection-background);
+    background: var(--editor-selection);
 }
 
 pre[class*='language-']::selection,
@@ -39,7 +39,7 @@ pre[class*='language-'] ::selection,
 code[class*='language-']::selection,
 code[class*='language-'] ::selection {
     text-shadow: none;
-    background: var(--selection-background);
+    background: var(--editor-selection);
 }
 
 /* Code blocks */
@@ -59,11 +59,11 @@ pre[class*='language-'] {
 .token.prolog,
 .token.doctype,
 .token.cdata {
-    color: var(--comment-color);
+    color: var(--editor-comment);
 }
 
 .token.punctuation {
-    color: var(--punctuation-color);
+    color: var(--editor-foreground);
 }
 
 .token.namespace {
@@ -73,34 +73,34 @@ pre[class*='language-'] {
 .token.operator,
 .token.boolean,
 .token.number {
-    color: var(--operator-color);
+    color: var(--editor-number);
 }
 
 .token.property {
-    color: var(--property-color);
+    color: var(--editor-property);
 }
 
 .token.tag {
-    color: var(--tag-color);
+    color: var(--editor-tag);
 }
 
 .token.string {
-    color: var(--string-color);
+    color: var(--editor-string);
 }
 
 .token.selector {
-    color: var(--selector-color);
+    color: var(--editor-selector);
 }
 
 .token.attr-name {
-    color: var(--attr-name-color);
+    color: var(--editor-property);
 }
 
 .token.entity,
 .token.url,
 .language-css .token.string,
 .style .token.string {
-    color: var(--string-color);
+    color: var(--editor-string);
 }
 
 .token.attr-value,
@@ -108,18 +108,18 @@ pre[class*='language-'] {
 .token.control,
 .token.directive,
 .token.unit {
-    color: var(--attr-value-color);
+    color: var(--editor-keyword);
 }
 
 .token.statement,
 .token.regex,
 .token.atrule {
-    color: var(--statement-color);
+    color: var(--editor-statement);
 }
 
 .token.placeholder,
 .token.variable {
-    color: var(--placeholder-color);
+    color: var(--editor-variable);
 }
 
 .token.deleted {
@@ -127,7 +127,7 @@ pre[class*='language-'] {
 }
 
 .token.inserted {
-    border-bottom: 1px dotted var(--background-color);
+    border-bottom: 1px dotted var(--editor-background);
     text-decoration: none;
 }
 
@@ -141,7 +141,7 @@ pre[class*='language-'] {
 }
 
 .token.important {
-    color: var(--important-color);
+    color: var(--editor-important);
 }
 
 .token.entity {
@@ -149,30 +149,20 @@ pre[class*='language-'] {
 }
 
 pre > code.highlight {
-    outline: 0.4em solid var(--important-color);
+    outline: 0.4em solid var(--editor-important);
     outline-offset: 0.4em;
 }
 
 /* Line Numbers plugin */
 .line-numbers.line-numbers .line-numbers-rows {
-    border-right-color: var(--line-numbers-border);
+    border-right-color: var(--editor-toolbar-background);
 }
 
 .line-numbers .line-numbers-rows > span:before {
-    color: var(--line-numbers-color);
+    color: var(--editor-line-numbers);
 }
 
 /* Line Highlight plugin */
 .line-highlight.line-highlight {
-    background: var(--line-highlight-background);
-    background: -webkit-linear-gradient(
-        left,
-        var(--line-highlight-background) 70%,
-        rgba(107, 115, 148, 0)
-    );
-    background: linear-gradient(
-        to right,
-        var(--line-highlight-background) 70%,
-        rgba(107, 115, 148, 0)
-    );
+    background: var(--editor-line-highlight);
 }

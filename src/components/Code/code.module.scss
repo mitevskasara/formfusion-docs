@@ -23,10 +23,17 @@
         border: none;
     }
 
-    & > div {
-        margin: 0px 1em 0px auto;
+    & > .copy {
         position: absolute;
         top: 1em;
-        right: 0px;
+        right: 1em;
+        color: var(--editor-foreground);
+        background-color: var(--editor-toolbar-background);
+        border-color: var(--editor-border);
+
+        &:hover:not(:disabled) {
+            color: var(--editor-tag);
+            border-color: var(--editor-tag);
+        }
     }
 }

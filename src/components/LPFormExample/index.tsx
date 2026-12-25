@@ -1,5 +1,5 @@
 import React from 'react';
-import Typography from 'corelabui/Typography';
+import Typography from '@/components/Typography';
 import { Form, Input } from 'formfusion';
 import classes from './formExample.module.scss';
 
@@ -28,12 +28,10 @@ const FormExample = () => {
                     htmlElement="p"
                     color="var(--text-secondary)"
                     align="center">
-                    <i>
-                        This interactive form demonstrates FormFusion&apos;s
-                        built-in validation.
-                        <br />
-                        Feel free to experiment with the fields below.
-                    </i>
+                    This interactive form demonstrates FormFusion&apos;s
+                    built-in validation.
+                    <br />
+                    Feel free to experiment with the fields below.
                 </Typography>
                 <Input
                     id="firstName"

@@ -1,9 +1,8 @@
-import React, { Dispatch, SetStateAction, useRef, useState } from 'react';
-import Typography from 'corelabui/Typography';
-import Highlight from 'corelabui/Highlight';
-import Select from 'corelabui/Select';
-import Button from 'corelabui/Button';
-import Flex, { FlexItem } from 'corelabui/Flex';
+import React, { useRef, useState } from 'react';
+import Typography from '@/components/Typography';
+import Select, { SelectOption } from '@/components/Select';
+import Button from '@/components/Button';
+import Flex, { FlexItem } from '@/components/Flex';
 import { Input, useForm, rules } from 'formfusion';
 import postcodes from '@formfusion/postcodes';
 import iban from '@formfusion/iban';
@@ -29,17 +28,12 @@ import { TYPES_TABLE_HEADERS, patternsToTableData } from '@/constants/tables';
 import ROUTES from '@/constants/routes';
 import { RULES } from '@/constants/examples';
 
-import THEMES from '@/core/theme';
-
-import { ISelectOption } from './interfaces';
 import { typesToOptions } from '@/utils/dataTransform';
 import ClientComponent from '@/components/ClientComponent';
 
 const LIMIT_PER_PAGE = 25;
 
 interface ITypesProps {
-    theme: string;
-    setTheme: Dispatch<SetStateAction<string>>;
     data: { [key: number]: object[] };
     pages: number[];
     options: { label: any; value: any }[];
@@ -68,7 +62,7 @@ const removeNonStringProps = (obj: any) => {
     return clone;
 };
 
-const Types = ({ theme, setTheme }: ITypesProps) => {
+const Types = () => {
     const merged = {
         ...rules,
         postcodes: { ...postcodes },
@@ -104,9 +98,7 @@ const Types = ({ theme, setTheme }: ITypesProps) => {
                 canonical: `${SITE_URL}/${ROUTES.validation}`,
                 description:
                     "FormFusion extends the native input types with 500+ validation patterns that can be easily applied to form fields in React by using the 'type' property."
-            }}
-            theme={theme}
-            setTheme={setTheme}>
+            }}>
             <Section title="Validation rules" margin={false}>
                 <h2 className="hidden">
                     Form Validation Rules: Easily Apply and Customize Input
@@ -246,7 +238,7 @@ const Types = ({ theme, setTheme }: ITypesProps) => {
                             target="_blank"
                             icon="stackblitz"
                             internal={false}
-                            color={'var(--light)'}>
+                            color={'var(--on-primary)'}>
                             Try on Stackblitz&nbsp;
                         </Link>
                     </Button>
@@ -257,7 +249,7 @@ const Types = ({ theme, setTheme }: ITypesProps) => {
                         <Select
                             placeholder="Select input type"
                             options={options}
-                            onChange={(option: ISelectOption) =>
+                            onChange={(option: SelectOption) =>
                                 setType(option.value)
                             }
                             value={type}
@@ -276,15 +268,15 @@ const Types = ({ theme, setTheme }: ITypesProps) => {
                                 />
                                 <br />
                                 <Typography variant="body1">
-                                    <Highlight color={THEMES[theme].success}>
+                                    <span style={{ color: 'var(--success)' }}>
                                         <HTMLText text={info[type]?.correct} />
-                                    </Highlight>
+                                    </span>
                                     <br />
-                                    <Highlight color={THEMES[theme].error}>
+                                    <span style={{ color: 'var(--error)' }}>
                                         <HTMLText
                                             text={info[type]?.incorrect}
                                         />
-                                    </Highlight>
+                                    </span>
                                 </Typography>
                             </Flex>
                         </Form>

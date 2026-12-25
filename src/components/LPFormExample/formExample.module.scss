@@ -4,16 +4,30 @@
 .form {
     display: flex;
     flex-direction: column;
-    gap: 0.7em;
+    gap: 1.4em;
     flex: 2;
     padding: 1.5em;
     font-family: inherit;
     width: -webkit-fill-available;
 
+    &:global(.FormFusion) {
+        --input-padding: 14px;
+    }
+
+    & :global(.FormFusion-Input__root__field:focus) {
+        outline: none;
+        box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+
+    & > p:nth-child(2) {
+        margin-top: -1em;
+        font-weight: 300;
+    }
+
     & > * > label {
         font-size: smaller;
-        font-weight: bold;
-        color: var(--text-secondary);
+        font-weight: 500;
+        color: var(--title);
     }
 
     & > * > input {
@@ -21,21 +35,21 @@
     }
 
     & > button {
-        color: white;
-        font-weight: 400;
-        background-color: #696969;
+        color: var(--on-primary);
+        font-weight: 600;
+        background-color: var(--primary);
         border: none;
         padding: 10px 3.5em;
-        border-radius: 3px;
+        border-radius: var(--border-radius);
         cursor: pointer;
         font-size: 15px;
         width: auto;
-        border-radius: var(--border-radius);
         display: flex;
         align-self: flex-end;
+        transition: background-color var(--transition);
 
         &:hover {
-            background-color: #696969b8;
+            background-color: var(--primary-hover);
         }
     }
 

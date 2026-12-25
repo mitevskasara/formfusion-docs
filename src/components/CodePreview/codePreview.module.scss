@@ -14,10 +14,11 @@
             font-weight: bold;
             border-radius: 0px 0px 0px var(--border-radius);
             cursor: pointer;
+            transition: background-color var(--transition);
 
             &_active {
                 @extend .container__tabs__tab;
-                background-color: var(--background-color);
+                background-color: var(--editor-background);
                 border-radius: var(--border-radius) 0px 0px 0px;
             }
         }
@@ -32,7 +33,7 @@
 
     &__tab__content {
         display: none;
-        background-color: var(--background-color);
+        background-color: var(--editor-background);
 
         &_active {
             @extend .container__tab__content;

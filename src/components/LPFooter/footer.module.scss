@@ -18,11 +18,11 @@
         margin: auto;
 
         @include media(xlarge) {
-            max-width: $lp-container-width;
+            max-width: $container-width-xl;
         }
 
         @include media(large) {
-            max-width: $lp-container-width-medium;
+            max-width: $container-width;
         }
 
         @include media(medium) {
@@ -55,6 +55,7 @@
                     text-decoration: none;
                     cursor: pointer;
                     font-size: 0.9em;
+                    transition: color var(--transition);
 
                     &:hover {
                         color: var(--primary);

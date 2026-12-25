@@ -1,4 +1,4 @@
-import Typography from 'corelabui/Typography';
+import Typography from '@/components/Typography';
 import Property from '@/components/Property';
 
 import classes from './gridlist.module.scss';

@@ -1,0 +1,138 @@
+.typography {
+    margin-top: 0;
+    margin-bottom: 0.35em;
+    font-family: inherit;
+}
+
+.heading1,
+.heading2,
+.heading3,
+.heading4,
+.heading5,
+.heading6,
+.subtitle1,
+.subtitle2 {
+    color: var(--title);
+}
+
+.heading1,
+.heading2,
+.heading3,
+.heading4 {
+    font-family: var(--font-display);
+}
+
+.heading1 {
+    font-size: var(--heading1);
+    font-weight: 600;
+    line-height: 1.167;
+    letter-spacing: -0.01562em;
+}
+
+.heading2 {
+    font-size: var(--heading2);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.00833em;
+}
+
+.heading3 {
+    font-size: var(--heading3);
+    font-weight: 500;
+    line-height: 1.167;
+}
+
+.heading4 {
+    font-size: var(--heading4);
+    font-weight: 500;
+    line-height: 1.235;
+    letter-spacing: 0.00735em;
+}
+
+.heading5 {
+    font-size: var(--heading5);
+    font-weight: 500;
+    line-height: 1.334;
+}
+
+.heading6 {
+    font-size: var(--heading6);
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: 0.0075em;
+}
+
+.subtitle1 {
+    font-size: var(--subtitle1);
+    font-weight: 600;
+    line-height: 1.75;
+    letter-spacing: 0.00938em;
+}
+
+.subtitle2 {
+    font-size: var(--subtitle2);
+    font-weight: 600;
+    line-height: 1.57;
+    letter-spacing: 0.00714em;
+}
+
+.body1,
+.body2,
+.caption {
+    color: var(--text);
+    font-weight: 400;
+}
+
+.body1 {
+    font-size: var(--body1);
+    line-height: 1.65;
+    letter-spacing: 0.00938em;
+}
+
+.body2 {
+    font-size: var(--body2);
+    line-height: 1.5;
+    letter-spacing: 0.01071em;
+}
+
+.caption {
+    display: block;
+    font-size: var(--caption);
+    line-height: 1.66;
+    letter-spacing: 0.03333em;
+}
+
+.noMargin {
+    margin-bottom: 0;
+}
+
+.ellipsis,
+.clip {
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.ellipsis {
+    text-overflow: ellipsis;
+}
+
+.clip {
+    text-overflow: clip;
+}
+
+.align_left {
+    text-align: left;
+}
+
+.align_center {
+    text-align: center;
+}
+
+.align_right {
+    text-align: right;
+}
+
+.align_justify {
+    text-align: justify;
+}

@@ -1,4 +1,4 @@
-import Typography from 'corelabui/Typography';
+import Typography from '@/components/Typography';
 
 import { Component, Props } from '@/pages/docs/api/interfaces';
 import Link from '@/components/Link';

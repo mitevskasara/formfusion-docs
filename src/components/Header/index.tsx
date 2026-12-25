@@ -5,12 +5,11 @@ import { useRouter } from 'next/router';
 
 import HamburgerMenu from '@/components/HamburgerMenu';
 import Link from '@/components/Link';
+import { useTheme } from '@/core/ThemeContext';
 
 import classes from './header.module.scss';
 
 interface HeaderProps {
-    theme: string;
-    setTheme: Dispatch<SetStateAction<string>>;
     open?: boolean;
     toggle?: Dispatch<SetStateAction<boolean>>;
     showMenu?: boolean;
@@ -28,7 +27,9 @@ const Header = ({
     compact = false
 }: HeaderProps) => {
     const { asPath } = useRouter();
+    const { theme, toggleTheme } = useTheme();
     const isActive = (url: string) => asPath.startsWith(url);
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
 
     return (
         <header
@@ -39,7 +40,19 @@ const Header = ({
                 <div className={classes.header__inner__left}>
                     <NextLink href="/" title="Go to Landing page">
                         <span className={classes.header__inner__left__logo}>
-                            {`<formfusion>`}
+                            <span
+                                className={
+                                    classes.header__inner__left__logo__bracket
+                                }>
+                                &lt;
+                            </span>
+                            formfusion
+                            <span
+                                className={
+                                    classes.header__inner__left__logo__bracket
+                                }>
+                                &gt;
+                            </span>
                             {showVersion && (
                                 <>
                                     &nbsp;
@@ -84,6 +97,17 @@ const Header = ({
                             Playground
                         </Link>
                     </nav>
+                    <button
+                        type="button"
+                        onClick={toggleTheme}
+                        aria-label={`Switch to ${nextTheme} theme`}
+                        title={`Switch to ${nextTheme} theme`}
+                        className={classes.header__inner__right__themeToggle}>
+                        <span
+                            className={`icon-${theme === 'dark' ? 'light' : 'dark'}`}
+                            aria-hidden
+                        />
+                    </button>
                     <Link
                         href="https://github.com/corelabui"
                         rel="nofollow"

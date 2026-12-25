@@ -20,7 +20,6 @@
         "@formfusion/vat": "^1.0.5",
         "@next/bundle-analyzer": "^13.5.11",
         "axios": "^1.6.2",
-        "corelabui": "^0.0.10",
         "formfusion": "^2.0.0",
         "moment": "^2.31.0",
         "next": "^15.5.27",

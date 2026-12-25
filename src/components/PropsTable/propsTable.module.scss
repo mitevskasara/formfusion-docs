@@ -35,7 +35,9 @@
         color: var(--primary);
         padding: 0.1em 0.3em;
         border: 1px solid transparent;
+        border-radius: var(--border-radius);
         cursor: pointer;
+        transition: border-color var(--transition), color var(--transition);
 
         &:hover {
             border: 1px solid var(--primary);

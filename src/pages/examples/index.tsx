@@ -1,7 +1,7 @@
 import Head from 'next/head';
-import Typography from 'corelabui/Typography';
+import Typography from '@/components/Typography';
 
-import LPHeader from '@/components/LPHeader';
+import Header from '@/components/Header';
 import LPFooter from '@/components/LPFooter';
 import ShowcaseCard from '@/components/ShowcaseCard';
 
@@ -39,7 +39,7 @@ const ExamplesGallery = () => {
                 <meta property="og:image" content={META_DATA.image} />
                 <meta name="keywords" content={META_DATA.keywords}></meta>
             </Head>
-            <LPHeader />
+            <Header showMenu={false} />
             <div className={classes.container}>
                 <div className={classes.header}>
                     <Typography variant="heading3" htmlElement="h1">

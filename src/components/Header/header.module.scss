@@ -1,41 +1,75 @@
 @import '@/core/styles/variables';
 @import '@/core/styles/media-queries';
+@import '@/core/styles/mixins';
 
 .header {
+    padding-left: $side-padding;
+    padding-right: $side-padding;
     height: $header-height;
     position: fixed;
     top: 0;
     width: -webkit-fill-available;
     width: -moz-available;
-    background-color: var(--background);
     z-index: 3;
-    padding: 0.8em $side-padding 0.5em;
-    display: flex;
-    border: 1px solid var(--border-color);
-    box-sizing: border-box;
+    padding-top: 0.8em;
+    padding-bottom: 0.5em;
+    background-color: var(--header-background);
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid var(--border-color);
+
+    @include media(medium) {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    // Docs pages render `Breadcrumbs` fixed at `top: $header-height` right
+    // below this header, so there this must fit exactly within that height
+    // instead of the taller, more relaxed box the landing page uses.
+    &_compact {
+        box-sizing: border-box;
+    }
 
     &__inner {
         display: flex;
-        align-items: flex-end;
+        align-items: center;
         justify-content: space-between;
-        width: -webkit-fill-available;
-        width: -moz-available;
-        margin: auto;
         max-width: $container-width;
+        margin: auto;
+        height: inherit;
 
         @include media(xlarge) {
             max-width: $container-width-xl;
         }
 
-        &__left {
-            &__logo {
-                color: var(--title);
-                font-weight: 500;
-                font-size: 1.2em;
+        @include media(large) {
+            max-width: $container-width;
+        }
 
-                &_mobile {
-                    color: var(--primary);
-                    font-size: 1.5em;
+        @include media(medium) {
+            max-width: unset;
+            width: 90%;
+        }
+
+        &__left {
+            display: flex;
+            align-items: center;
+            gap: 0.5em;
+
+            & > a {
+                display: flex;
+                align-items: center;
+                gap: 0.5em;
+            }
+
+            &__logo {
+                color: var(--primary);
+                font-weight: 600;
+                font-size: 1.3em;
+                font-family: monospace;
+
+                &__bracket {
+                    color: var(--accent1);
                 }
 
                 @include media(small) {
@@ -48,14 +82,7 @@
                     font-weight: 500;
                     display: inline-flex;
                     vertical-align: middle;
-                    margin-left: 0.5em;
                 }
-            }
-
-            & > a {
-                display: flex;
-                align-items: center;
-                gap: 0.5em;
             }
         }
 
@@ -63,6 +90,10 @@
             display: flex;
             align-items: center;
             gap: 1em;
+
+            @include media(small) {
+                gap: 0.5em;
+            }
 
             &__menuIcon {
                 display: none;
@@ -72,50 +103,94 @@
                 }
             }
 
-            &__btn_link {
-                border: 0;
-                background: none;
-                cursor: pointer;
-                padding: 0;
-                margin-left: 1em;
+            &__nav {
+                margin-left: 2em;
+                display: flex;
+                align-items: center;
+                gap: 1.5em;
+
+                @include media(xxsmall) {
+                    margin-left: 1em;
+                    gap: 0.8em;
+                }
+
+                &__link {
+                    @include underline-grow(var(--primary));
+                    color: var(--title) !important;
+                    font-weight: 500;
+                    font-size: 0.7em;
+                    text-transform: uppercase;
+                    letter-spacing: 0.08em;
+                    transition: color var(--transition);
+
+                    &:hover {
+                        color: var(--primary) !important;
+                    }
+
+                    &_active {
+                        color: var(--primary) !important;
+
+                        &::after {
+                            transform: scaleX(1);
+                        }
+                    }
+                }
             }
 
-            &__link {
-                font-size: 1.2em;
+            &__themeToggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 30px;
+                height: 30px;
+                padding: 0;
+                font-size: 1em;
+                color: var(--title);
+                background-color: var(--surface-muted);
+                border: 1px solid var(--border-color);
+                border-radius: 50%;
+                cursor: pointer;
+                transition: background-color var(--transition),
+                    color var(--transition), border-color var(--transition);
+
+                &:hover {
+                    color: var(--accent3);
+                    border-color: var(--accent3);
+                    background-color: var(--accent3-tint);
+                }
+
+                &:focus-visible {
+                    outline: none;
+                    box-shadow: 0 0 0 3px var(--focus-ring);
+                }
+            }
+
+            &__icon {
+                font-size: 1.1em;
                 display: flex !important;
-                color: var(--surface) !important;
-                background: var(--text);
+                color: var(--title) !important;
+                background: var(--surface-muted);
                 border-radius: 50%;
                 width: 25px;
                 height: 25px;
                 align-items: center;
                 justify-content: center;
+                transition: background-color var(--transition),
+                    color var(--transition);
 
                 &:hover {
-                    background-color: var(--primary-hover);
-                }
-
-                &_text {
-                    color: var(--text) !important;
-                    font-size: 1em;
-                    font-weight: 500;
-
-                    &:hover {
-                        color: var(--primary-hover) !important;
-                    }
-
-                    &_active {
-                        color: var(--primary) !important;
-                    }
+                    background-color: var(--primary);
+                    color: var(--on-primary) !important;
                 }
 
                 &_github {
-                    font-size: 1.5em !important;
-                    color: var(--text) !important;
+                    font-size: 1.4em !important;
+                    color: var(--title) !important;
                     display: flex !important;
+                    transition: color var(--transition);
 
                     &:hover {
-                        color: var(--primary-hover) !important;
+                        color: var(--primary) !important;
                     }
                 }
             }

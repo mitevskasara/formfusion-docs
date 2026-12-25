@@ -1,5 +1,5 @@
 import React from 'react';
-import Typography from 'corelabui/Typography';
+import Typography from '@/components/Typography';
 import { Form, Input } from 'formfusion';
 import classes from './formExample.module.scss';
 

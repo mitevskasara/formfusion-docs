@@ -10,17 +10,20 @@ $preview-scale: 0.6;
     border-radius: var(--border-radius);
     background-color: var(--background);
     overflow: hidden;
-    transition: box-shadow 0.2s ease;
+    transition: box-shadow var(--transition), transform var(--transition),
+        border-color var(--transition);
 
     &:hover {
         box-shadow: var(--box-shadow-hover);
+        border-color: var(--primary-disabled);
+        transform: translateY(-3px);
     }
 
     &__previewWrapper {
         position: relative;
         height: 260px;
         overflow: hidden;
-        background-color: var(--fields-background);
+        background-color: var(--input-background);
         border-bottom: 1px solid var(--border-color);
     }
 
@@ -43,7 +46,7 @@ $preview-scale: 0.6;
         background: linear-gradient(
             to bottom,
             transparent,
-            var(--fields-background)
+            var(--input-background)
         );
     }
 
@@ -74,12 +77,14 @@ $preview-scale: 0.6;
             font-weight: 600;
             padding: 0.6em 0.8em;
             border: 1px solid transparent;
+            transition: background-color var(--transition), border-color var(--transition),
+                color var(--transition);
         }
     }
 
     &__view {
         background-color: var(--primary);
-        color: white !important;
+        color: var(--on-primary) !important;
 
         &:hover {
             background-color: var(--primary-hover);
@@ -92,7 +97,7 @@ $preview-scale: 0.6;
         border: 1px solid var(--border-color) !important;
 
         &:hover {
-            border-color: var(--primary-hover);
+            border-color: var(--primary-hover) !important;
             color: var(--primary-hover);
         }
     }

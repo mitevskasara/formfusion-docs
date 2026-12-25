@@ -32,7 +32,7 @@
         padding: 1em $side-padding;
         width: 50vw;
         background-color: var(--background);
-        box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.1);
+        box-shadow: var(--box-shadow);
 
         @include media(xsmall) {
             width: 100vw;
@@ -76,7 +76,7 @@
 
                 &_active {
                     @extend .leftSidebar__navigation__sublist__item;
-                    background-color: var(--surface-dark);
+                    background-color: var(--surface-muted);
                     font-weight: bold;
 
                     & > span {
@@ -85,7 +85,7 @@
                 }
 
                 &:hover {
-                    background-color: var(--surface-dark);
+                    background-color: var(--surface-muted);
                     font-weight: bold;
 
                     & > span {

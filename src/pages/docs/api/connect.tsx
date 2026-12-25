@@ -1,7 +1,7 @@
-import React, { Dispatch, SetStateAction } from 'react';
-import Typography from 'corelabui/Typography';
-import Button from 'corelabui/Button';
-import Flex from 'corelabui/Flex';
+import React from 'react';
+import Typography from '@/components/Typography';
+import Button from '@/components/Button';
+import Flex from '@/components/Flex';
 
 import MainLayout from '@/components/MainLayout';
 import Link from '@/components/Link';
@@ -15,12 +15,8 @@ import { USECONNECT_USAGE } from '@/constants/examples';
 import ROUTES from '@/constants/routes';
 const params = require(`@/data/connect.json`);
 
-interface IConnectProps {
-    theme: string;
-    setTheme: Dispatch<SetStateAction<string>>;
-}
 
-const Connect = ({ theme, setTheme }: IConnectProps) => {
+const Connect = () => {
     return (
         <MainLayout
             {...{
@@ -30,9 +26,7 @@ const Connect = ({ theme, setTheme }: IConnectProps) => {
                 title: 'useConnect: a custom hook for integrating Form with any UI library.',
                 url: `${SITE_URL}/${ROUTES.connect}`,
                 canonical: `${SITE_URL}/${ROUTES.connect}`
-            }}
-            theme={theme}
-            setTheme={setTheme}>
+            }}>
             <Section title="useConnect" margin={false}>
                 <Typography variant="body1">
                     The useConnect hook provides you with the flexibility to
@@ -88,7 +82,7 @@ const Connect = ({ theme, setTheme }: IConnectProps) => {
                             target="_blank"
                             icon="stackblitz"
                             internal={false}
-                            color={'var(--light)'}>
+                            color={'var(--on-primary)'}>
                             Try it out&nbsp;&nbsp;
                         </Link>
                     </Button>

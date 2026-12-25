@@ -37,6 +37,7 @@
             color: var(--text-secondary);
             display: flex;
             align-items: center;
+            transition: color var(--transition);
 
             &:hover {
                 color: var(--title);

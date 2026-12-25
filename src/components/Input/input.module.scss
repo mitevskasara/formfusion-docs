@@ -4,29 +4,31 @@
 .input {
     height: 39px;
     padding: 0.5em;
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
     outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
 
     &:focus-visible {
         outline: none;
-        border: 1px solid var(--primary)-hover;
+        border: 1px solid var(--primary-hover);
+        box-shadow: 0 0 0 3px var(--primary-active);
     }
 
     &:invalid {
         outline: none;
-        border: 1px solid #aa1d1d;
+        border: 1px solid var(--error);
     }
 
     &__label {
         font-weight: 600;
         font-size: 13px;
-        color: #000000bf;
+        color: var(--title);
         margin-bottom: 0.5em;
     }
 
     &__error {
-        color: #aa1d1d;
+        color: var(--error);
         font-size: 13px;
         font-weight: 500;
         margin: 0.5em 0 1em;

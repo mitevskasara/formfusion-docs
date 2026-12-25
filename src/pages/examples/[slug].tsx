@@ -1,7 +1,7 @@
 import Head from 'next/head';
-import Typography from 'corelabui/Typography';
+import Typography from '@/components/Typography';
 
-import LPHeader from '@/components/LPHeader';
+import Header from '@/components/Header';
 import LPFooter from '@/components/LPFooter';
 import Link from '@/components/Link';
 import ShowcaseExample from '@/components/ShowcaseExample';
@@ -44,7 +44,7 @@ const ExamplePage = ({ slug }: IExampleProps) => {
                 <meta property="og:description" content={description} />
                 <meta property="og:image" content={META_DATA.image} />
             </Head>
-            <LPHeader />
+            <Header showMenu={false} />
             <div className={classes.container}>
                 <Link href="/examples" className={classes.back}>
                     &larr; Back to all examples

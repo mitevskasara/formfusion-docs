@@ -24,10 +24,8 @@ type Props = {
     keywords?: string;
     url?: string;
     canonical?: string;
-    theme: string;
     sidebar?: boolean;
     version?: 'v1' | 'v2';
-    setTheme: Dispatch<SetStateAction<string>>;
 };
 
 const MainLayout = ({
@@ -38,10 +36,8 @@ const MainLayout = ({
     description,
     keywords,
     canonical,
-    theme,
     sidebar = true,
-    version = 'v2',
-    setTheme
+    version = 'v2'
 }: Props) => {
     const [isOpen, setIsOpen] = useState<boolean>(false);
 
@@ -76,8 +72,8 @@ const MainLayout = ({
             <Header
                 open={isOpen}
                 toggle={setIsOpen}
-                theme={theme}
-                setTheme={setTheme}
+                showVersion
+                compact
             />
             <Breadcrumbs
                 right={<VersionSwitcher version={version} />}
@@ -87,8 +83,6 @@ const MainLayout = ({
                     <LeftSidebar
                         open={isOpen}
                         toggle={setIsOpen}
-                        theme={theme}
-                        setTheme={setTheme}
                         version={version}
                     />
                 )}

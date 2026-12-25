@@ -1,7 +1,7 @@
-import React, { Dispatch, SetStateAction } from 'react';
-import Typography from 'corelabui/Typography';
-import Button from 'corelabui/Button';
-import Flex from 'corelabui/Flex';
+import React from 'react';
+import Typography from '@/components/Typography';
+import Button from '@/components/Button';
+import Flex from '@/components/Flex';
 
 import MainLayout from '@/components/MainLayout';
 import Link from '@/components/Link';
@@ -16,14 +16,12 @@ import Code from '@/components/Code';
 import Tag from '@/components/Tag';
 
 interface IMaskProps {
-    theme: string;
-    setTheme: Dispatch<SetStateAction<string>>;
     data: { [key: number]: object[] };
     pages: number[];
     options: { label: string; value: string }[];
 }
 
-const Mask = ({ theme, setTheme }: IMaskProps) => {
+const Mask = () => {
     return (
         <MainLayout
             {...{
@@ -34,8 +32,6 @@ const Mask = ({ theme, setTheme }: IMaskProps) => {
                 description:
                     'Easily define formats for form fields like phones, dates, and credit card numbers with a simple syntax. Enhance the user experience with just one line of code.'
             }}
-            theme={theme}
-            setTheme={setTheme}
             version="v1">
             <Section
                 title="Input masking"
@@ -83,7 +79,7 @@ const Mask = ({ theme, setTheme }: IMaskProps) => {
                             target="_blank"
                             icon="stackblitz"
                             internal={false}
-                            color={'var(--light)'}>
+                            color={'var(--on-primary)'}>
                             Try on<b>&nbsp;Stackblitz&nbsp;</b>
                         </Link>
                     </Button>

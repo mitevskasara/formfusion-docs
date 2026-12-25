@@ -1,19 +1,61 @@
 :root {
     --max-width: 1100px;
-    --accent: #6c757d;
-    --accent-hover: #5a6268;
-    --error: #bf6666;
     --link: var(--primary);
     --link-hover: var(--primary-hover);
-    --success: #75a47f;
-
-    --success-light: #75a47f47;
-    --accent-light: #d19d4230;
-
-    --lp-layout-background: #fafafb;
-    --lp-layout-border: #e8e9e9;
-
     --transition: 160ms ease;
+    /* Only the alpha channel is read wherever these appear (masks, fades, gradient text). */
+    --alpha-opaque: rgb(0 0 0 / 1);
+    --alpha-clear: rgb(0 0 0 / 0);
+
+    --border-radius: 10px;
+    --checkbox-border-radius: 6px;
+    --scroll-bar-width: 8px;
+
+    --font-xsmall: 12px;
+    --font-small: 13px;
+    --font-medium: 15px;
+    --font-large: 17px;
+    --heading1: 4rem;
+    --heading2: 3.5rem;
+    --heading3: 3rem;
+    --heading4: 2.125rem;
+    --heading5: 1.5rem;
+    --heading6: 1.25rem;
+    --subtitle1: 1rem;
+    --subtitle2: 0.875rem;
+    --body1: 0.95rem;
+    --body2: 0.875rem;
+    --caption: 0.8rem;
+}
+
+html {
+    background-color: var(--background);
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+::selection {
+    background-color: var(--primary-active);
+    color: var(--title);
+}
+
+::-webkit-scrollbar {
+    width: var(--scroll-bar-width);
+    height: var(--scroll-bar-width);
+}
+
+::-webkit-scrollbar-track {
+    background: var(--scroll-bar-track);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--scroll-bar-thumb);
+    border-radius: var(--border-radius);
 }
 
 a {
@@ -29,46 +71,40 @@ a:hover {
 code {
     background-color: var(--code-background);
     padding: 3px 5px;
-    border-radius: var(--border-radius, 4px);
+    border-radius: 6px;
     font-size: 0.9em;
     font-weight: 500;
     color: var(--code-text);
     border: 1px solid var(--border-color);
 }
 
-.CoreLabUI__field--error {
-    border: 1px solid var(--error);
-}
-
-.CoreLabUI__field-root--error > .CoreLabUI__field__helper-text {
-    color: var(--error);
-}
-
-.CoreLabUI__body1,
-.CoreLabUI__btn {
-    font-weight: 400;
-}
-
-.CoreLabUI__btn--large {
-    padding: 0 2em;
-}
-
 b,
 strong {
     font-weight: 600;
+    color: var(--title);
 }
 
-.CoreLabUI__heading1,
-.CoreLabUI__heading2,
-.CoreLabUI__heading3,
-.CoreLabUI__heading4 {
-    font-family: var(--font-display);
+/* Beats formfusion's own `.FormFusion` defaults (loaded later); `inherit` restores shared theme names. */
+body .FormFusion {
+    --text: inherit;
+    --text-secondary: inherit;
+    --error: inherit;
+    --border-color: inherit;
+    --text-disabled: var(--input-placeholder);
+    --border-focus-color: var(--primary);
+    --border-disabled-color: var(--border-color);
+    --border-radius: 8px;
+    --field-background: var(--input-background);
+    --field-background-light: var(--surface-muted);
+    --checkbox-color: var(--on-primary);
+    --checkbox-background: var(--primary);
 }
 
-.FormFusion {
-    --border-color: inherit !important;
-    --text: inherit !important;
-    --text-secondary: inherit !important;
+body .FormFusion input,
+body .FormFusion textarea,
+body .FormFusion select {
+    color: var(--title);
+    font-family: inherit;
 }
 
 .hidden {

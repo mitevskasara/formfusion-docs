@@ -1,13 +1,18 @@
-import Typography from 'corelabui/Typography';
+import Typography from '@/components/Typography';
 
 import classes from './section.module.scss';
-import React, { HTMLAttributes, LegacyRef, forwardRef } from 'react';
+import React, {
+    ElementType,
+    HTMLAttributes,
+    LegacyRef,
+    forwardRef
+} from 'react';
 
 interface SectionProps extends HTMLAttributes<HTMLElement> {
     margin?: boolean;
     subtitle?: string;
     badge?: React.ReactNode;
-    titleVariant?: string;
+    titleVariant?: ElementType;
 }
 
 const Section = forwardRef(

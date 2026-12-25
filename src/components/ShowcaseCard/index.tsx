@@ -1,4 +1,4 @@
-import Typography from 'corelabui/Typography';
+import Typography from '@/components/Typography';
 import Link from 'next/link';
 
 import { download } from '@/utils/general';

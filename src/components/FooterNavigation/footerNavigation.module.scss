@@ -11,5 +11,10 @@
         cursor: pointer;
         color: var(--primary);
         font-weight: 500;
+        transition: color var(--transition);
+
+        &:hover {
+            color: var(--primary-hover);
+        }
     }
 }

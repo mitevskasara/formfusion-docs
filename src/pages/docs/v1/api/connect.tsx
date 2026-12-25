@@ -1,7 +1,7 @@
-import React, { Dispatch, SetStateAction } from 'react';
-import Typography from 'corelabui/Typography';
-import Button from 'corelabui/Button';
-import Flex from 'corelabui/Flex';
+import React from 'react';
+import Typography from '@/components/Typography';
+import Button from '@/components/Button';
+import Flex from '@/components/Flex';
 
 import MainLayout from '@/components/MainLayout';
 import Link from '@/components/Link';
@@ -15,12 +15,8 @@ import { CONNECT_USAGE } from '@/constants/examplesV1';
 import { ROUTES_V1 as ROUTES } from '@/constants/routes';
 const params = require(`@/data/v1/connect.json`);
 
-interface IConnectProps {
-    theme: string;
-    setTheme: Dispatch<SetStateAction<string>>;
-}
 
-const Connect = ({ theme, setTheme }: IConnectProps) => {
+const Connect = () => {
     return (
         <MainLayout
             {...{
@@ -31,8 +27,6 @@ const Connect = ({ theme, setTheme }: IConnectProps) => {
                 url: `${SITE_URL}/${ROUTES.connect}`,
                 canonical: `${SITE_URL}/${ROUTES.connect}`
             }}
-            theme={theme}
-            setTheme={setTheme}
             version="v1">
             <Section title="Connect" margin={false}>
                 <Typography variant="body1">
@@ -84,7 +78,7 @@ const Connect = ({ theme, setTheme }: IConnectProps) => {
                             target="_blank"
                             icon="stackblitz"
                             internal={false}
-                            color={'var(--light)'}>
+                            color={'var(--on-primary)'}>
                             Try it out&nbsp;&nbsp;
                         </Link>
                     </Button>

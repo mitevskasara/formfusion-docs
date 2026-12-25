@@ -1,5 +1,85 @@
 @import '@/core/styles/variables';
 @import '@/core/styles/media-queries';
+@import '@/core/styles/mixins';
+
+$card-accents: (
+    1: accent1,
+    2: primary,
+    3: accent2,
+    4: accent4,
+    5: accent3,
+    6: accent1
+);
+
+@mixin grid-floor($height) {
+    content: '';
+    position: absolute;
+    left: -25%;
+    right: -25%;
+    bottom: 0;
+    height: $height;
+    z-index: 0;
+    pointer-events: none;
+    background-image: linear-gradient(var(--hero-grid) 1px, var(--alpha-clear) 1px),
+        linear-gradient(90deg, var(--hero-grid) 1px, var(--alpha-clear) 1px);
+    background-size: 72px 48px;
+    transform: perspective(450px) rotateX(55deg);
+    transform-origin: bottom;
+    $fade: linear-gradient(
+        to top,
+        var(--alpha-opaque) 0%,
+        var(--alpha-opaque) 35%,
+        var(--alpha-clear) 90%
+    );
+    mask-image: $fade;
+    -webkit-mask-image: $fade;
+}
+
+@mixin aurora-blob($color, $size, $top, $left) {
+    content: '';
+    position: absolute;
+    top: $top;
+    left: $left;
+    width: $size;
+    height: $size;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: 50%;
+    background-color: $color;
+    filter: blur(120px);
+    opacity: 0.85;
+}
+
+.page {
+    background-color: var(--background);
+    overflow-x: hidden;
+}
+
+%gradient-text {
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: var(--alpha-clear);
+}
+
+.gradientText {
+    @extend %gradient-text;
+    background-image: linear-gradient(
+        100deg,
+        var(--primary) 10%,
+        var(--accent4) 50%,
+        var(--accent1) 90%
+    );
+    filter: drop-shadow(0 0 24px var(--hero-glow));
+}
+
+.gradientTextWarm {
+    @extend %gradient-text;
+    background-image: linear-gradient(
+        100deg,
+        var(--accent2) 20%,
+        var(--accent3) 85%
+    );
+}
 
 .section {
     padding-left: $side-padding;
@@ -17,97 +97,20 @@
 }
 
 .section__inner {
-    max-width: $lp-container-width;
+    max-width: $container-width;
     margin: auto;
 
     @include media(xlarge) {
-        max-width: $lp-container-width;
+        max-width: $container-width-xl;
     }
 
     @include media(large) {
-        max-width: $lp-container-width-medium;
+        max-width: $container-width;
     }
 
     @include media(medium) {
         max-width: unset;
         width: 90%;
-    }
-}
-
-.section__example {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    border: 1px solid #eee;
-    height: 600px;
-    box-shadow: rgba(17, 12, 46, 0.15) 0px 48px 100px 0px;
-    border-radius: 3px;
-
-    @include media(small) {
-        flex-direction: column-reverse;
-        height: auto;
-    }
-
-    &__code {
-        max-height: 600px;
-        width: 50%;
-
-        @include media(small) {
-            width: -webkit-fill-available;
-            width: -moz-available;
-            max-height: auto;
-        }
-
-        & > div {
-            @include media(small) {
-                max-width: 100%;
-            }
-
-            & > pre {
-                @include media(small) {
-                    font-size: x-small;
-                }
-            }
-        }
-    }
-
-    & > form {
-        width: 50%;
-        border: none;
-        margin: 0;
-        background-color: white;
-        border-radius: 0;
-        height: -webkit-fill-available;
-
-        @include media(small) {
-            width: -webkit-fill-available;
-            width: -moz-available;
-            height: 600px;
-        }
-    }
-
-    &__heading {
-        display: flex;
-        justify-content: flex-end;
-        align-items: center;
-
-        & > a {
-            padding: 5px 10px 3px;
-            background-color: var(--primary);
-            border-bottom: 0;
-            margin-bottom: -1px;
-            cursor: pointer;
-        }
-    }
-
-    &__title > h2:nth-child(2) {
-        @include media(small) {
-            font-size: var(--heading4);
-        }
-
-        @include media(xsmall) {
-            font-size: var(--heading4);
-        }
     }
 }
 
@@ -120,6 +123,30 @@
     margin: auto;
     padding: $header-height 0 4em;
     overflow-x: hidden;
+    position: relative;
+    background-color: var(--hero-background);
+    isolation: isolate;
+
+    &::before {
+        @include grid-floor(70%);
+    }
+
+    &::after {
+        @include aurora-blob(var(--hero-aurora-primary), 520px, -120px, 8%);
+    }
+
+    & > div {
+        position: relative;
+        z-index: 1;
+    }
+
+    & h1 {
+        color: var(--title);
+    }
+
+    & h2 {
+        color: var(--text-secondary);
+    }
 
     @include media(xlarge) {
         height: auto;
@@ -154,17 +181,27 @@
         height: 100%;
         width: 100%;
         gap: 5em;
+        position: relative;
+
+        &::before {
+            @include aurora-blob(var(--hero-aurora-secondary), 420px, 30%, 55%);
+            z-index: -1;
+        }
+
+        &::after {
+            @include aurora-blob(var(--hero-aurora-tertiary), 360px, 55%, -5%);
+            z-index: -1;
+        }
+
         padding: 4em;
         box-sizing: border-box;
-        background-color: #f9f8f7;
-        border-radius: 20px;
 
         @include media(xlarge) {
-            max-width: $lp-container-width;
+            max-width: $container-width-xl;
         }
 
         @include media(large) {
-            max-width: $lp-container-width-medium;
+            max-width: $container-width;
         }
 
         @include media(medium) {
@@ -254,17 +291,27 @@
                 width: 100%;
                 flex-direction: column;
                 gap: 1em;
+
+                & > div {
+                    transform: none !important;
+                    opacity: 1 !important;
+                }
             }
 
             &__editor {
-                background-color: var(--background);
-                border: 1px solid var(--surface);
-                box-shadow: rgba(17, 12, 46, 0.15) 0px 48px 100px 0px;
-                border-radius: 10px;
+                background-color: var(--editor-background);
+                border: 1px solid var(--editor-border);
+                box-shadow: var(--hero-card-shadow);
+                border-radius: var(--border-radius);
                 width: 70%;
                 overflow-y: hidden;
                 position: relative;
                 margin-right: auto;
+                cursor: pointer;
+                transform: scale(0.95);
+                opacity: 0.8;
+                transition: transform 0.3s ease, opacity 0.3s ease,
+                    box-shadow 0.3s ease;
 
                 @include media(small) {
                     width: 90%;
@@ -277,12 +324,16 @@
 
                 &_front {
                     z-index: 2;
+                    transform: scale(1);
+                    opacity: 1;
+                    box-shadow: var(--hero-card-shadow-front);
                 }
 
                 &__toolbar {
-                    background-color: var(--background-color);
+                    background-color: var(--editor-toolbar-background);
+                    border-bottom: 1px solid var(--editor-border);
                     height: 46px;
-                    border-radius: 10px;
+                    border-radius: var(--border-radius);
                     border-bottom-left-radius: 0px;
                     border-bottom-right-radius: 0px;
                     display: flex;
@@ -298,32 +349,32 @@
                             border-radius: 10px;
                             display: inline-block;
                             margin-right: 3px;
-                            border: 1px solid var(--surface);
+                            border: 0;
                         }
 
                         & > span:first-child {
-                            background-color: #ff4344;
+                            background-color: var(--editor-dot-close);
                         }
 
                         & > span:nth-child(2) {
-                            background-color: #fdb240;
+                            background-color: var(--editor-dot-minimize);
                         }
 
                         & > span:nth-child(3) {
-                            background-color: #65d81e;
+                            background-color: var(--editor-dot-expand);
                         }
                     }
 
                     &__middle {
                         height: 25px;
-                        background-color: var(--background-color);
+                        background-color: var(--editor-background);
                         width: 40%;
                         border-radius: 5px;
                         flex: 1;
                         display: flex;
                         justify-content: center;
                         align-items: center;
-                        color: var(--text);
+                        color: var(--editor-foreground);
 
                         @include media(xsmall) {
                             flex: 2;
@@ -331,7 +382,7 @@
 
                         & > span {
                             font-size: 12px;
-                            font-weight: 100;
+                            font-weight: 300;
 
                             @include media(ssmall) {
                                 font-size: 9px;
@@ -346,7 +397,7 @@
 
                 &__code {
                     max-height: 100%;
-                    color: white;
+                    color: var(--editor-foreground);
                     width: 100%;
                     overflow-x: hidden;
 
@@ -358,14 +409,19 @@
                 }
 
                 &__demo {
-                    background-color: var(--background);
-                    border: 1px solid var(--surface);
-                    box-shadow: rgba(17, 12, 46, 0.15) 0px 48px 100px 0px;
+                    background-color: var(--surface);
+                    border: 1px solid var(--border-color);
+                    box-shadow: var(--hero-card-shadow);
                     width: 60%;
                     top: 11em;
                     position: absolute;
                     right: 0;
-                    border-radius: 10px;
+                    border-radius: var(--border-radius);
+                    cursor: pointer;
+                    transform: scale(0.95);
+                    opacity: 0.8;
+                    transition: transform 0.3s ease, opacity 0.3s ease,
+                        box-shadow 0.3s ease;
 
                     @include media(ssmall) {
                         width: 70%;
@@ -381,6 +437,9 @@
 
                     &_front {
                         z-index: 2;
+                        transform: scale(1);
+                        opacity: 1;
+                        box-shadow: var(--hero-card-shadow-front);
                     }
                 }
             }
@@ -438,7 +497,7 @@
 
                 &__tooltip {
                     background-color: var(--primary);
-                    color: var(--light);
+                    color: var(--on-primary);
                     padding: 0.5em 1em;
                     border-radius: var(--border-radius);
                     position: absolute;
@@ -456,7 +515,7 @@
                     font-size: large;
                     border: none;
                     height: 24px;
-                    background-color: #f5f6f8;
+                    background-color: var(--code-background);
                     border: 1px solid var(--border-color);
                 }
 
@@ -467,38 +526,22 @@
                 }
             }
 
-            & > div {
+            & > button {
+                width: 200px;
                 margin: auto;
 
-                @include media(xsmall) {
-                    width: auto;
-                    margin: auto;
+                @media screen and (min-width: 960px) and (max-width: 1132px) {
+                    width: 100%;
                 }
 
                 @media only screen and (max-width: 460px) {
                     width: 100%;
+                    height: 43px;
                 }
 
                 @include media(xxsmall) {
                     width: 100%;
-                }
-
-                & > button {
-                    width: 200px;
-
-                    @media screen and (min-width: 960px) and (max-width: 1132px) {
-                        width: 100%;
-                    }
-
-                    @media only screen and (max-width: 460px) {
-                        width: 100%;
-                        height: 43px;
-                    }
-
-                    @include media(xxsmall) {
-                        width: 100%;
-                        height: 43px;
-                    }
+                    height: 43px;
                 }
             }
         }
@@ -509,20 +552,16 @@
     &__inner {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 1em;
-        width: 50%;
+        gap: 2em;
+        width: 90%;
+        max-width: 1040px;
 
         @include media(medium) {
-            width: 65%;
-        }
-
-        @include media(smedium) {
-            width: 75%;
+            max-width: unset;
         }
 
         @include media(small) {
-            width: 90%;
-            gap: 2em;
+            gap: 2.5em;
         }
 
         @include media(xsmall) {
@@ -536,36 +575,62 @@
         position: relative;
         border-radius: var(--border-radius);
         height: 100%;
+        margin: 0 10px 10px 0;
 
         @include media(small) {
             width: 100%;
         }
 
         &__inner {
-            padding: 2em;
-            box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+            padding: 1.5em;
+            --card-accent: var(--primary);
+            --card-accent-tint: var(--primary-active);
+            background-color: var(--surface);
+            --card-accent-offset: color-mix(
+                in srgb,
+                var(--card-accent) 40%,
+                var(--alpha-clear)
+            );
+            box-shadow: 6px 6px 0 0 var(--border-color),
+                10px 10px 0 0 var(--card-accent-offset);
+            border: 1px solid var(--border-color);
+            transition: transform var(--transition), box-shadow var(--transition);
             display: flex;
             flex-direction: column;
-            border-radius: 0.5em;
+            border-radius: var(--border-radius);
             box-sizing: border-box;
             height: inherit;
 
-            @include media(xxsmall) {
-                height: auto;
-            }
-
-            & > p {
-                height: 100px;
-
-                @include media(xxsmall) {
-                    height: auto;
-                }
+            &:hover {
+                transform: translate(-2px, -2px);
+                box-shadow: 8px 8px 0 0 var(--border-color),
+                    13px 13px 0 0 var(--card-accent-offset);
             }
 
             & > span {
-                color: var(--text);
-                font-size: 2em;
-                margin-bottom: 1em;
+                color: var(--card-accent);
+                background-color: var(--card-accent-tint);
+                font-size: 1.3em;
+                width: 1.9em;
+                height: 1.9em;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                margin-bottom: 0.8em;
+            }
+        }
+
+        @each $i, $accent in $card-accents {
+            $tint: #{$accent}-tint;
+
+            @if $accent == primary {
+                $tint: primary-active;
+            }
+
+            &:nth-child(#{$i}) &__inner {
+                --card-accent: var(--#{$accent});
+                --card-accent-tint: var(--#{$tint});
             }
         }
     }
@@ -588,11 +653,12 @@
 }
 
 .services {
-    margin-bottom: 3em;
-    background-color: var(--lp-layout-background);
-    border: 1px solid var(--lp-layout-border);
+    margin-bottom: 0;
+    background-color: var(--section-alt-background);
+    border: 1px solid var(--border-color);
     border-left: 0;
     border-right: 0;
+    border-bottom: 0;
 
     @include media(small) {
         flex-direction: column;
@@ -618,11 +684,31 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            --card-accent: var(--primary);
+            padding: 1.5em;
+            background-color: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            transition: transform var(--transition), box-shadow var(--transition),
+                border-color var(--transition);
+
+            &:hover {
+                transform: translateY(-3px);
+                box-shadow: var(--box-shadow-hover);
+                border-color: var(--card-accent);
+            }
+
+            @each $i, $accent in $card-accents {
+                &:nth-child(#{$i}) {
+                    --card-accent: var(--#{$accent});
+                }
+            }
 
             &__icon {
-                background-color: var(--accent);
-                color: var(--surface-light);
-                border-radius: 10px;
+                background-color: var(--card-accent);
+                color: var(--on-primary);
+                border-radius: var(--border-radius);
                 font-size: 21px;
                 padding: 0.5em;
 
@@ -635,15 +721,45 @@
                 display: flex;
                 align-items: center;
                 gap: 0.5em;
+                position: relative;
+                width: fit-content;
+                padding-bottom: 0.6em;
+                color: var(--title);
+                font-weight: 700;
+
+                &::after {
+                    content: '';
+                    position: absolute;
+                    bottom: 0;
+                    left: 0;
+                    width: 2.4em;
+                    height: 4px;
+                    border-radius: 4px;
+                    background-color: var(--card-accent);
+                }
+            }
+
+            & > div > p {
+                color: var(--text);
             }
 
             &__link {
-                align-self: flex-end;
-                margin-top: 1em;
-                font-weight: 500;
-                text-align: center;
-                font-size: var(--body1);
-                border-bottom: 2px solid transparent;
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                width: 100%;
+                margin-top: 1.5em;
+                padding-top: 1.5em;
+                border-top: 1px solid var(--border-color);
+                font-weight: 600;
+                font-size: 0.7em;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                color: var(--card-accent);
+
+                &__text {
+                    @include underline-grow(var(--card-accent));
+                }
 
                 & > span {
                     vertical-align: middle;
@@ -652,8 +768,7 @@
                 }
 
                 &:hover {
-                    color: var(--text);
-                    border-bottom: 2px solid var(--text);
+                    color: var(--card-accent);
                 }
             }
         }
@@ -671,11 +786,32 @@
 }
 
 .cta {
-    background-color: var(--lp-layout-background);
-    border: 1px solid var(--lp-layout-border);
-    border-bottom: 0;
+    position: relative;
+    overflow-x: hidden;
+    border: 0;
+    border-top: 1px solid var(--border-color);
+
+    isolation: isolate;
+
+    &::before {
+        @include grid-floor(80%);
+    }
+
+    &::after {
+        @include aurora-blob(var(--hero-aurora-tertiary), 380px, 10%, 55%);
+    }
+
+    & h2 {
+        margin-bottom: 0.5em;
+    }
+
+    & button {
+        box-shadow: 0 20px 40px var(--pop-shadow);
+    }
 
     &__inner {
+        position: relative;
+        z-index: 1;
         text-align: center;
         margin: auto;
 
@@ -690,7 +826,7 @@
 
             @include media(xsmall) {
                 font-size: var(--heading4);
-                margin-bottom: 2em;
+                margin-bottom: 0.8em;
             }
         }
     }

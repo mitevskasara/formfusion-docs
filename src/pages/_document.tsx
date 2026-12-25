@@ -1,17 +1,6 @@
 import Document, { Html, Head, Main, NextScript } from 'next/document';
 import Script from 'next/script';
-import { generateStyle } from 'corelabui/Theme';
-import { stylesheet as typographyStylesheet } from 'corelabui/Typography';
-import { stylesheet as highlightStylesheet } from 'corelabui/Highlight';
-import { stylesheet as buttonStylesheet } from 'corelabui/Button';
-import { stylesheet as dividerStylesheet } from 'corelabui/Divider';
-import { stylesheet as inputStylesheet } from 'corelabui/Input';
-import { stylesheet as selectStylesheet } from 'corelabui/Select';
-import {
-    stylesheet as flexStylesheet,
-    flexItemStylesheet
-} from 'corelabui/Flex';
-import THEMES, { scrollBarStyle } from '@/core/theme';
+import { themeInitScript, themeStylesheet } from '@/core/themeCss';
 import { SITE_URL } from '@/constants/metaData';
 
 export default class MyDocument extends Document {
@@ -49,9 +38,7 @@ export default class MyDocument extends Document {
                         href="/favicon/favicon-16x16.png"
                     />
                     <link rel="manifest" href="/favicon/site.webmanifest" />
-                    <meta name="msapplication-TileColor" content="#da532c" />
-                    <meta name="theme-color" content="#ffffff" />
-                    <meta
+                                        <meta
                         name="google-site-verification"
                         content="bC7fHyGZ3NACYkZWFw52i_vdkXgxFyq1S3jkQjMdWcI"
                     />
@@ -100,32 +87,14 @@ export default class MyDocument extends Document {
         }`
                         }}
                     />
-                    <style id="CoreLabUI">
-                        {generateStyle(THEMES.standard)}
-                    </style>
-                    <style id="CoreLabUI-scrollbar">{scrollBarStyle}</style>
-                    <style id={typographyStylesheet.id}>
-                        {typographyStylesheet.style}
-                    </style>
-                    <style id={highlightStylesheet.id}>
-                        {highlightStylesheet.style}
-                    </style>
-                    <style id={buttonStylesheet.id}>
-                        {buttonStylesheet.style}
-                    </style>
-                    <style id={dividerStylesheet.id}>
-                        {dividerStylesheet.style}
-                    </style>
-                    <style id={inputStylesheet.id}>
-                        {inputStylesheet.style}
-                    </style>
-                    <style id={selectStylesheet.id}>
-                        {selectStylesheet.style}
-                    </style>
-                    <style id={flexStylesheet.id}>{flexStylesheet.style}</style>
-                    <style id={flexItemStylesheet.id}>
-                        {flexItemStylesheet.style}
-                    </style>
+                    <style
+                        id="theme-vars"
+                        dangerouslySetInnerHTML={{ __html: themeStylesheet }}
+                    />
+                    <script
+                        id="theme-init"
+                        dangerouslySetInnerHTML={{ __html: themeInitScript }}
+                    />
                 </Head>
                 <body style={{ margin: 0 }}>
                     {process.env.mode === 'PROD' && (

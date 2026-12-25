@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import axios from 'axios';
-import { Form } from 'formfusion';
-import Input from 'corelabui/Input';
-import Typography from 'corelabui/Typography';
-import Button from 'corelabui/Button';
+import { Form, Input } from 'formfusion';
+import Typography from '@/components/Typography';
+import Button from '@/components/Button';
 
 import classes from './footer.module.scss';
 
@@ -20,7 +19,7 @@ const Footer = () => {
         };
     }, []);
 
-    const handleSubscribe = async (data: any) => {
+    const handleSubscribe = async (data: { email?: string }) => {
         try {
             await axios.post('/api/subscribe', { email: data.email });
             setError('');
@@ -105,6 +104,10 @@ const Footer = () => {
                                 name="email"
                                 placeholder="Enter your email"
                                 type="email"
+                                aria-label="Email address"
+                                classes={{
+                                    root: classes.footer__inner__subscribe__form__field
+                                }}
                             />
                             <Button type="submit" variant="secondary">
                                 Subscribe
@@ -114,7 +117,7 @@ const Footer = () => {
                             <Typography
                                 variant="body1"
                                 htmlElement="span"
-                                color="red">
+                                color="var(--error)">
                                 {error}
                             </Typography>
                         )}

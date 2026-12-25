@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState } from 'react';
-import Button from 'corelabui/Button';
+import Button from '@/components/Button';
 import Prism from 'prismjs';
 import { copy } from '@/utils/general';
 import styles from './code.module.scss';
@@ -44,12 +44,13 @@ const Code = ({
                 </code>
                 {canCopy && (
                     <Button
-                        title={title}
                         onClick={onClick}
                         size="small"
                         width="75px"
                         variant="secondary"
-                    />
+                        className={styles.copy}>
+                        {title}
+                    </Button>
                 )}
             </pre>
         </div>

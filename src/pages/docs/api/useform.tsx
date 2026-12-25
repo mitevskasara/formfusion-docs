@@ -1,7 +1,7 @@
-import React, { Dispatch, SetStateAction } from 'react';
-import Typography from 'corelabui/Typography';
-import Button from 'corelabui/Button';
-import Flex from 'corelabui/Flex';
+import React from 'react';
+import Typography from '@/components/Typography';
+import Button from '@/components/Button';
+import Flex from '@/components/Flex';
 
 import MainLayout from '@/components/MainLayout';
 import Link from '@/components/Link';
@@ -17,12 +17,8 @@ import ROUTES from '@/constants/routes';
 const useFormParams = require(`@/data/useform.json`);
 const config = require(`@/data/config.json`);
 
-interface IUseFormProps {
-    theme: string;
-    setTheme: Dispatch<SetStateAction<string>>;
-}
 
-const UseForm = ({ theme, setTheme }: IUseFormProps) => {
+const UseForm = () => {
     return (
         <MainLayout
             {...{
@@ -31,9 +27,7 @@ const UseForm = ({ theme, setTheme }: IUseFormProps) => {
                     'Custom React hook that offers access to the essential features of the Form component including: values, errors, touched fields, form utils & more.',
                 title: `Useform hook: Custom react hook for form management`,
                 canonical: `${SITE_URL}/${ROUTES.useform}`
-            }}
-            theme={theme}
-            setTheme={setTheme}>
+            }}>
             <Section title="UseForm hook" margin={false} titleVariant="p">
                 <h1 className="hidden">
                     Useform hook: Custom react hook designed for advanced form
@@ -121,7 +115,7 @@ const UseForm = ({ theme, setTheme }: IUseFormProps) => {
                             target="_blank"
                             icon="stackblitz"
                             internal={false}
-                            color={'var(--light)'}>
+                            color={'var(--on-primary)'}>
                             Try it out&nbsp;&nbsp;
                         </Link>
                     </Button>

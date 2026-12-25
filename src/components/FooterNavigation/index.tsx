@@ -1,4 +1,4 @@
-import Typography from 'corelabui/Typography';
+import Typography from '@/components/Typography';
 import Link from '@/components/Link';
 
 import classes from './footerNavigation.module.scss';

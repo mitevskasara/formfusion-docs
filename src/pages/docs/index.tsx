@@ -1,7 +1,7 @@
-import { Dispatch, SetStateAction, useRef } from 'react';
-import Typography from 'corelabui/Typography';
-import Flex from 'corelabui/Flex';
-import Button from 'corelabui/Button';
+import { useRef } from 'react';
+import Typography from '@/components/Typography';
+import Flex from '@/components/Flex';
+import Button from '@/components/Button';
 
 import Code from '@/components/Code';
 import MainLayout from '@/components/MainLayout';
@@ -21,12 +21,8 @@ import GridList from '@/components/GridList';
 import { rules } from 'formfusion';
 import CodePreview from '@/components/CodePreview';
 
-interface IFormFusionProps {
-    theme: string;
-    setTheme: Dispatch<SetStateAction<string>>;
-}
 
-const FormFusion = ({ theme, setTheme }: IFormFusionProps) => {
+const FormFusion = () => {
     const exampleRef = useRef<HTMLElement | null>(null);
 
     return (
@@ -36,9 +32,7 @@ const FormFusion = ({ theme, setTheme }: IFormFusionProps) => {
                 url: `${SITE_URL}/docs`,
                 description:
                     'Discover FormFusion for effortless form management, validation, and beyond. Speed up your development with intuitive solutions. Try it now!'
-            }}
-            theme={theme}
-            setTheme={setTheme}>
+            }}>
             <Section
                 id="introduction"
                 title="Library Overview / What is FormFusion?"

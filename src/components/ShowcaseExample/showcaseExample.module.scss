@@ -2,14 +2,14 @@
 @import '@/core/styles/media-queries';
 
 .container {
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
     overflow: hidden;
     margin-top: 1.5em;
 
     &__tabs {
         display: flex;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid var(--border-color);
 
         &__tab {
             background-color: var(--background);
@@ -19,10 +19,11 @@
             font-size: small;
             font-weight: bold;
             cursor: pointer;
+            transition: background-color var(--transition), border-color var(--transition);
 
             &_active {
                 @extend .container__tabs__tab;
-                background-color: var(--background-color);
+                background-color: var(--editor-background);
                 border-bottom: 2px solid var(--primary);
             }
         }
@@ -30,7 +31,7 @@
 
     &__tab__content {
         display: none;
-        background-color: var(--background-color);
+        background-color: var(--editor-background);
 
         &_active {
             @extend .container__tab__content;

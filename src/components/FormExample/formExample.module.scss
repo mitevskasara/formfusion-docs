@@ -10,14 +10,19 @@
     padding: 2em;
 
     & > button {
-        color: white;
+        color: var(--on-primary);
         background-color: var(--primary);
         border: 1px solid transparent;
         padding: 10px;
-        border-radius: 3px;
+        border-radius: var(--border-radius);
         cursor: pointer;
         font-size: 16px;
         height: 45px;
+        transition: background-color var(--transition);
+
+        &:hover {
+            background-color: var(--primary-hover);
+        }
     }
 
     & > h5 {

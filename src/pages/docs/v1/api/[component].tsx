@@ -1,7 +1,7 @@
-import React, { Dispatch, SetStateAction, useRef } from 'react';
-import Typography from 'corelabui/Typography';
-import Flex from 'corelabui/Flex';
-import Button from 'corelabui/Button';
+import React, { useRef } from 'react';
+import Typography from '@/components/Typography';
+import Flex from '@/components/Flex';
+import Button from '@/components/Button';
 
 import MainLayout from '@/components/MainLayout';
 import Link from '@/components/Link';
@@ -20,11 +20,9 @@ import { ROUTES_V1 as ROUTES } from '@/constants/routes';
 
 interface IApiProps {
     data: Component;
-    theme: string;
-    setTheme: Dispatch<SetStateAction<string>>;
 }
 
-const API = ({ data, theme, setTheme }: IApiProps) => {
+const API = ({ data }: IApiProps) => {
     const exampleRef = useRef<HTMLElement | null>(null);
 
     return (
@@ -36,8 +34,6 @@ const API = ({ data, theme, setTheme }: IApiProps) => {
                 url: `${SITE_URL}/${ROUTES.home}/api/${data?.key}`,
                 canonical: `${SITE_URL}/${ROUTES.home}/api/${data?.key}`
             }}
-            theme={theme}
-            setTheme={setTheme}
             version="v1">
             <Section title={data?.title} margin={false} titleVariant="p">
                 <h1 className="hidden">
@@ -81,7 +77,7 @@ const API = ({ data, theme, setTheme }: IApiProps) => {
                             target="_blank"
                             icon="stackblitz"
                             internal={false}
-                            color={'var(--light)'}>
+                            color={'var(--on-primary)'}>
                             Try it out&nbsp;&nbsp;
                         </Link>
                     </Button>

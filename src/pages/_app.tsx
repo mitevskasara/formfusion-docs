@@ -1,10 +1,7 @@
-import { useState } from 'react';
 import type { AppProps } from 'next/app';
 import { Inter, Space_Grotesk } from 'next/font/google';
-import ThemeProvider from 'corelabui/ThemeProvider';
 
-import THEMES from '@/core/theme';
-import Storage from '@/utils/storage';
+import { ThemeProvider } from '@/core/ThemeContext';
 
 import '../../public/assets/fonts/style.css';
 import '../core/styles/globals.css';
@@ -22,26 +19,12 @@ const displayFont = Space_Grotesk({
     variable: '--font-display'
 });
 
-// Theme switching is temporarily disabled (see Header) while the light
-// theme is reworked to match the new header style, so this always starts
-// and stays on dark.
 export default function MyApp({ Component, pageProps }: AppProps) {
-    const [custom, setTheme] = useState<string>('dark');
-
-    const applyTheme = (theme: string) => {
-        Storage.set('CUI_theme', theme);
-        setTheme(theme);
-    };
-
     return (
-        <ThemeProvider theme={THEMES[custom] ?? THEMES.standard}>
+        <ThemeProvider>
             <main
                 className={`${font.className} ${font.variable} ${displayFont.variable}`}>
-                <Component
-                    {...pageProps}
-                    theme={custom}
-                    setTheme={applyTheme}
-                />
+                <Component {...pageProps} />
             </main>
         </ThemeProvider>
     );

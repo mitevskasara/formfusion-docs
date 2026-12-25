@@ -1,0 +1,20 @@
+.flex {
+    display: flex;
+    flex-direction: var(--direction);
+
+    @media (max-width: 600px) {
+        flex-direction: var(--xs-direction);
+    }
+
+    @media (min-width: 768px) {
+        flex-direction: var(--sm-direction);
+    }
+
+    @media (min-width: 992px) {
+        flex-direction: var(--md-direction);
+    }
+
+    @media (min-width: 1200px) {
+        flex-direction: var(--lg-direction);
+    }
+}

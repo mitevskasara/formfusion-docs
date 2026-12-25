@@ -13,6 +13,7 @@
     color: var(--surface) !important;
     background: var(--text);
     border-radius: 50%;
+    transition: background-color var(--transition);
 
     &:hover {
         background-color: var(--border-color);

@@ -1,4 +1,4 @@
-import Typography from 'corelabui/Typography';
+import Typography from '@/components/Typography';
 import HTMLText from '@/components/HTMLText';
 
 import classes from './list.module.scss';

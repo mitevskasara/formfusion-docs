@@ -7,7 +7,7 @@ import LPFooter from '@/components/LPFooter';
 
 import classes from './playground.module.scss';
 
-const Playground = ({ theme, setTheme }: any) => {
+const Playground = () => {
     const [isOpen, setIsOpen] = useState<boolean>(false);
 
     useEffect(() => {
@@ -47,12 +47,7 @@ const Playground = ({ theme, setTheme }: any) => {
                 <meta property="og:image" content={META_DATA.image} />
                 <meta name="keywords" content={META_DATA.keywords}></meta>
             </Head>
-            <Header
-                open={isOpen}
-                toggle={setIsOpen}
-                theme={theme}
-                setTheme={setTheme}
-            />
+            <Header open={isOpen} toggle={setIsOpen} />
             <iframe
                 title="FormFusion playground"
                 src="https://stackblitz.com/edit/vitejs-vite-2kwujk?embed=1&corp=1&file=src%2Fpages%2FContactUs%2Findex.tsx&theme=light"
