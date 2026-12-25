@@ -50,11 +50,9 @@ const CreditCardForm = () => {
                     required
                 />
             </div>
-            {paid && (
-                <div className="success" role="status">
-                    Payment authorised. Thank you!
-                </div>
-            )}
+            <div className="success" role="status">
+                {paid && <>Payment authorised. Thank you!</>}
+            </div>
             <button type="submit">Pay $49.00</button>
         </Form>
     );

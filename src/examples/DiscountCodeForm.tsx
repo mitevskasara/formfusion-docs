@@ -24,11 +24,9 @@ const DiscountCodeForm = () => {
                     patternMismatch: "This code isn't valid or has expired"
                 }}
             />
-            {applied && (
-                <div className="success" role="status">
-                    {applied} applied to your order.
-                </div>
-            )}
+            <div className="success" role="status">
+                {applied && <>{applied} applied to your order.</>}
+            </div>
             <button type="submit">Apply</button>
         </Form>
     );

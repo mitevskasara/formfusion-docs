@@ -55,12 +55,14 @@ const WholesaleInquiryForm = () => {
                 rows={3}
                 required
             />
-            {company && (
-                <div className="success" role="status">
-                    Thanks, {company}. Our wholesale team will reply within 2
-                    business days.
-                </div>
-            )}
+            <div className="success" role="status">
+                {company && (
+                    <>
+                        Thanks, {company}. Our wholesale team will reply within
+                        2 business days.
+                    </>
+                )}
+            </div>
             <button type="submit">Send inquiry</button>
         </Form>
     );

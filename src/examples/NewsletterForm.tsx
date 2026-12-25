@@ -41,12 +41,14 @@ const NewsletterForm = () => {
                 required
                 validation={{ valueMissing: 'Please confirm to subscribe' }}
             />
-            {topics && (
-                <div className="success" role="status">
-                    Subscribed to {topics.length} topic
-                    {topics.length === 1 ? '' : 's'}.
-                </div>
-            )}
+            <div className="success" role="status">
+                {topics && (
+                    <>
+                        Subscribed to {topics.length} topic
+                        {topics.length === 1 ? '' : 's'}.
+                    </>
+                )}
+            </div>
             <button type="submit">Subscribe</button>
         </Form>
     );

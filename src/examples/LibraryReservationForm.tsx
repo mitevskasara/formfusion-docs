@@ -47,11 +47,11 @@ const LibraryReservationForm = () => {
                 options={BRANCHES}
                 required
             />
-            {reserved && (
-                <div className="success" role="status">
-                    Reserved. We&apos;ll email you when it&apos;s ready.
-                </div>
-            )}
+            <div className="success" role="status">
+                {reserved && (
+                    <>Reserved. We&apos;ll email you when it&apos;s ready.</>
+                )}
+            </div>
             <button type="submit">Reserve book</button>
         </Form>
     );

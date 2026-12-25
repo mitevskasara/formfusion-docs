@@ -42,11 +42,9 @@ const InviteTeammateForm = () => {
                 type="checkbox"
                 label="Send a welcome email with getting-started tips"
             />
-            {invited && (
-                <div className="success" role="status">
-                    Invitation sent to {invited}.
-                </div>
-            )}
+            <div className="success" role="status">
+                {invited && <>Invitation sent to {invited}.</>}
+            </div>
             <button type="submit">Send invite</button>
         </Form>
     );

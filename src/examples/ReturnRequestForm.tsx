@@ -49,11 +49,9 @@ const ReturnRequestForm = () => {
                 rows={3}
                 maxLength={500}
             />
-            {order && (
-                <div className="success" role="status">
-                    Return label for {order} sent to your email.
-                </div>
-            )}
+            <div className="success" role="status">
+                {order && <>Return label for {order} sent to your email.</>}
+            </div>
             <button type="submit">Request return</button>
         </Form>
     );

@@ -62,11 +62,9 @@ const WaitlistForm = () => {
             <span id="FormFusion-waitlist-referral-error" aria-live="polite">
                 {config.errors.referral}
             </span>
-            {joined && (
-                <div className="success" role="status">
-                    You&apos;re on the list!
-                </div>
-            )}
+            <div className="success" role="status">
+                {joined && <>You&apos;re on the list!</>}
+            </div>
             <button type="submit">Join the waitlist</button>
         </form>
     );

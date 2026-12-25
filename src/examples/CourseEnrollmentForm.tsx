@@ -55,11 +55,13 @@ const CourseEnrollmentForm = () => {
                 required
                 validation="Choose at least one course"
             />
-            {count > 0 && (
-                <div className="success" role="status">
-                    Enrolled in {count} course{count === 1 ? '' : 's'}.
-                </div>
-            )}
+            <div className="success" role="status">
+                {count > 0 && (
+                    <>
+                        Enrolled in {count} course{count === 1 ? '' : 's'}.
+                    </>
+                )}
+            </div>
             <button type="submit">Enroll</button>
         </Form>
     );

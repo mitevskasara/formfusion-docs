@@ -26,11 +26,9 @@ const ForgotPasswordForm = () => {
                     typeMismatch: 'That email address looks incomplete'
                 }}
             />
-            {sentTo && (
-                <div className="success" role="status">
-                    Check {sentTo} for a reset link.
-                </div>
-            )}
+            <div className="success" role="status">
+                {sentTo && <>Check {sentTo} for a reset link.</>}
+            </div>
             <button type="submit">Send reset link</button>
         </Form>
     );

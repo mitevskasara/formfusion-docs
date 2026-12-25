@@ -77,11 +77,11 @@ const CheckoutShippingForm = () => {
                 label="Billing address is the same"
                 defaultChecked
             />
-            {placed && (
-                <div className="success" role="status">
-                    Shipping to {current.label}. Continue to payment.
-                </div>
-            )}
+            <div className="success" role="status">
+                {placed && (
+                    <>Shipping to {current.label}. Continue to payment.</>
+                )}
+            </div>
             <button type="submit">Continue to payment</button>
         </Form>
     );

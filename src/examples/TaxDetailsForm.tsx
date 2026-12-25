@@ -74,11 +74,9 @@ const TaxDetailsForm = () => {
                     }}
                 />
             )}
-            {saved && (
-                <div className="success" role="status">
-                    Tax details saved.
-                </div>
-            )}
+            <div className="success" role="status">
+                {saved && <>Tax details saved.</>}
+            </div>
             <button type="submit">Save tax details</button>
         </Form>
     );

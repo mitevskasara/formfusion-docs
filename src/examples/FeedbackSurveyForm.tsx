@@ -52,11 +52,9 @@ const FeedbackSurveyForm = () => {
                 type="checkbox"
                 label="You can contact me about my answers"
             />
-            {sent && (
-                <div className="success" role="status">
-                    Thank you for your feedback!
-                </div>
-            )}
+            <div className="success" role="status">
+                {sent && <>Thank you for your feedback!</>}
+            </div>
             <button type="submit">Send feedback</button>
         </Form>
     );

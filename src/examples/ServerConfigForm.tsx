@@ -53,11 +53,9 @@ const ServerConfigForm = () => {
                 spellCheck={false}
                 required
             />
-            {deployed && (
-                <div className="success" role="status">
-                    Server added. Provisioning has started.
-                </div>
-            )}
+            <div className="success" role="status">
+                {deployed && <>Server added. Provisioning has started.</>}
+            </div>
             <button type="submit">Add server</button>
         </Form>
     );

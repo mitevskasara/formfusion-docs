@@ -33,11 +33,9 @@ const ChangeEmailForm = () => {
                 required
                 validation={{ patternMismatch: 'Enter your current password' }}
             />
-            {newEmail && (
-                <div className="success" role="status">
-                    We sent a confirmation link to {newEmail}.
-                </div>
-            )}
+            <div className="success" role="status">
+                {newEmail && <>We sent a confirmation link to {newEmail}.</>}
+            </div>
             <button type="submit">Change email</button>
         </Form>
     );

@@ -64,11 +64,9 @@ const VolunteerSignupForm = () => {
                 label="Why would you like to volunteer?"
                 rows={3}
             />
-            {thanks && (
-                <div className="success" role="status">
-                    Thank you! Our coordinator will be in touch.
-                </div>
-            )}
+            <div className="success" role="status">
+                {thanks && <>Thank you! Our coordinator will be in touch.</>}
+            </div>
             <button type="submit">Sign up to volunteer</button>
         </Form>
     );

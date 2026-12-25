@@ -43,11 +43,11 @@ const BackInStockForm = () => {
                 placeholder="+1 555 123 4567"
                 autoComplete="tel"
             />
-            {notified && (
-                <div className="success" role="status">
-                    We&apos;ll let you know as soon as it&apos;s back.
-                </div>
-            )}
+            <div className="success" role="status">
+                {notified && (
+                    <>We&apos;ll let you know as soon as it&apos;s back.</>
+                )}
+            </div>
             <button type="submit">Notify me</button>
         </Form>
     );

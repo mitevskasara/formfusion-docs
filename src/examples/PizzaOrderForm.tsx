@@ -81,11 +81,9 @@ const PizzaOrderForm = () => {
                 required
             />
             <Total form={config} />
-            {ordered && (
-                <div className="success" role="status">
-                    Order placed. Ready in 25 minutes!
-                </div>
-            )}
+            <div className="success" role="status">
+                {ordered && <>Order placed. Ready in 25 minutes!</>}
+            </div>
             <button type="submit">Place order</button>
         </Form>
     );

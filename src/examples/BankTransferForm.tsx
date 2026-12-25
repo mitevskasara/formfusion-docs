@@ -77,11 +77,9 @@ const BankTransferForm = () => {
                 maxLength={140}
                 rows={2}
             />
-            {sent && (
-                <div className="success" role="status">
-                    Transfer scheduled.
-                </div>
-            )}
+            <div className="success" role="status">
+                {sent && <>Transfer scheduled.</>}
+            </div>
             <button type="submit">Review transfer</button>
         </Form>
     );

@@ -57,11 +57,14 @@ const SupportTicketForm = () => {
                 minLength={20}
                 required
             />
-            {ticket && (
-                <div className="success" role="status">
-                    Ticket {ticket} opened. We usually reply within a few hours.
-                </div>
-            )}
+            <div className="success" role="status">
+                {ticket && (
+                    <>
+                        Ticket {ticket} opened. We usually reply within a few
+                        hours.
+                    </>
+                )}
+            </div>
             <button type="submit">Open ticket</button>
         </Form>
     );

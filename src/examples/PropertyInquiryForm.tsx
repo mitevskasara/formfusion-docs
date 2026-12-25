@@ -68,11 +68,9 @@ const PropertyInquiryForm = () => {
                 placeholder="Garden, parking, near a station…"
                 rows={2}
             />
-            {sent && (
-                <div className="success" role="status">
-                    Inquiry sent. An agent will call you soon.
-                </div>
-            )}
+            <div className="success" role="status">
+                {sent && <>Inquiry sent. An agent will call you soon.</>}
+            </div>
             <button type="submit">Request viewings</button>
         </Form>
     );

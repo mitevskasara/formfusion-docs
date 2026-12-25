@@ -50,11 +50,9 @@ const WebhookForm = () => {
                 label="Enable this webhook"
                 defaultChecked
             />
-            {saved && (
-                <div className="success" role="status">
-                    Webhook saved. A test event is on its way.
-                </div>
-            )}
+            <div className="success" role="status">
+                {saved && <>Webhook saved. A test event is on its way.</>}
+            </div>
             <button type="submit">Save webhook</button>
         </Form>
     );

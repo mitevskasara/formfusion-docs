@@ -48,14 +48,14 @@ const ShowcaseCard = ({ example, code }: ShowcaseCardProps) => {
                     <Link
                         href={`/examples/${slug}`}
                         className={classes.card__view}
-                        aria-label={`View the ${title.toLowerCase()}`}>
+                        aria-label={`View full form: ${title}`}>
                         View full form
                     </Link>
                     <button
                         type="button"
                         onClick={() => download(code, fileName)}
                         className={classes.card__download}
-                        aria-label={`Download the ${title.toLowerCase()} source`}>
+                        aria-label={`Download source: ${title}`}>
                         Download source
                     </button>
                 </div>

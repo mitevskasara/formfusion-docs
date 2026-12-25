@@ -115,6 +115,10 @@
             border-radius: var(--border-radius);
             font-size: 14px;
             text-align: center;
+
+            &:empty {
+                display: none;
+            }
         }
 
         .hint {

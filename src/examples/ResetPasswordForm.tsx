@@ -31,11 +31,9 @@ const ResetPasswordForm = () => {
                 required
                 validation={{ patternMismatch: "The passwords don't match" }}
             />
-            {done && (
-                <div className="success" role="status">
-                    Password updated. You can sign in now.
-                </div>
-            )}
+            <div className="success" role="status">
+                {done && <>Password updated. You can sign in now.</>}
+            </div>
             <button type="submit">Update password</button>
         </Form>
     );

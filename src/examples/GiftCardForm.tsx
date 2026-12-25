@@ -70,11 +70,9 @@ const GiftCardForm = () => {
                 rows={3}
             />
             <GiftCardPreview form={config} />
-            {sent && (
-                <div className="success" role="status">
-                    Gift card on its way!
-                </div>
-            )}
+            <div className="success" role="status">
+                {sent && <>Gift card on its way!</>}
+            </div>
             <button type="submit">Send gift card</button>
         </Form>
     );

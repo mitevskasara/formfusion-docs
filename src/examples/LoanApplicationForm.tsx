@@ -74,11 +74,11 @@ const LoanApplicationForm = () => {
                     valueMissing: 'We need your consent to continue'
                 }}
             />
-            {applied && (
-                <div className="success" role="status">
-                    Application received. We&apos;ll email you a decision.
-                </div>
-            )}
+            <div className="success" role="status">
+                {applied && (
+                    <>Application received. We&apos;ll email you a decision.</>
+                )}
+            </div>
             <button type="submit">Check my rate</button>
         </Form>
     );

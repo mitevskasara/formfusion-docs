@@ -69,11 +69,9 @@ const FlightSearchForm = () => {
                     required
                 />
             </div>
-            {route && (
-                <div className="success" role="status">
-                    Searching flights {route}…
-                </div>
-            )}
+            <div className="success" role="status">
+                {route && <>Searching flights {route}…</>}
+            </div>
             <button type="submit">Search flights</button>
         </Form>
     );

@@ -66,11 +66,9 @@ const JobApplicationForm = () => {
                     tooShort: 'Tell us a bit more: at least 100 characters'
                 }}
             />
-            {applied && (
-                <div className="success" role="status">
-                    Application sent. Good luck!
-                </div>
-            )}
+            <div className="success" role="status">
+                {applied && <>Application sent. Good luck!</>}
+            </div>
             <button type="submit">Submit application</button>
         </Form>
     );

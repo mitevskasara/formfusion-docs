@@ -64,11 +64,9 @@ const BugReportForm = () => {
                 rows={4}
                 required
             />
-            {reported && (
-                <div className="success" role="status">
-                    Bug reported. Thanks for helping us improve!
-                </div>
-            )}
+            <div className="success" role="status">
+                {reported && <>Bug reported. Thanks for helping us improve!</>}
+            </div>
             <button type="submit">Report bug</button>
         </Form>
     );

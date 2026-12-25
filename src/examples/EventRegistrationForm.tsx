@@ -73,11 +73,9 @@ const EventRegistrationForm = () => {
                     required
                 />
             </div>
-            {registered && (
-                <div className="success" role="status">
-                    You&apos;re registered. See you there!
-                </div>
-            )}
+            <div className="success" role="status">
+                {registered && <>You&apos;re registered. See you there!</>}
+            </div>
             <button type="submit">Register</button>
         </Form>
     );

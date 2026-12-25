@@ -59,11 +59,9 @@ const ProfileSettingsForm = () => {
                 options={TIMEZONES}
                 required
             />
-            {saved && (
-                <div className="success" role="status">
-                    Profile saved.
-                </div>
-            )}
+            <div className="success" role="status">
+                {saved && <>Profile saved.</>}
+            </div>
             <div className="actions">
                 <button
                     type="button"

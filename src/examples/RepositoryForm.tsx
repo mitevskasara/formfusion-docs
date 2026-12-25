@@ -66,11 +66,9 @@ const RepositoryForm = () => {
                 options={LICENSES}
                 required
             />
-            {created && (
-                <div className="success" role="status">
-                    Repository {created} created.
-                </div>
-            )}
+            <div className="success" role="status">
+                {created && <>Repository {created} created.</>}
+            </div>
             <button type="submit">Create repository</button>
         </Form>
     );

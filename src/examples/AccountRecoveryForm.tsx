@@ -22,11 +22,9 @@ const AccountRecoveryForm = () => {
                         'Enter a valid email address or phone number'
                 }}
             />
-            {contact && (
-                <div className="success" role="status">
-                    Recovery code sent to {contact}.
-                </div>
-            )}
+            <div className="success" role="status">
+                {contact && <>Recovery code sent to {contact}.</>}
+            </div>
             <button type="submit">Send recovery code</button>
         </Form>
     );

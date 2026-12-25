@@ -33,11 +33,9 @@ const TwoFactorForm = () => {
                 type="checkbox"
                 label="Trust this device for 30 days"
             />
-            {verified && (
-                <div className="success" role="status">
-                    Verified. Redirecting to your dashboard.
-                </div>
-            )}
+            <div className="success" role="status">
+                {verified && <>Verified. Redirecting to your dashboard.</>}
+            </div>
             <button type="submit">Verify</button>
         </Form>
     );

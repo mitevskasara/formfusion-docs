@@ -40,11 +40,9 @@ const DeleteAccountForm = () => {
                     patternMismatch: 'Type DELETE in capital letters'
                 }}
             />
-            {deleted && (
-                <div className="success" role="status">
-                    Your account is scheduled for deletion.
-                </div>
-            )}
+            <div className="success" role="status">
+                {deleted && <>Your account is scheduled for deletion.</>}
+            </div>
             <button type="submit">Delete my account</button>
         </Form>
     );

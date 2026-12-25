@@ -62,11 +62,9 @@ const SubscriptionPlanForm = () => {
                 </span>
                 <strong>${total}</strong>
             </p>
-            {confirmed && (
-                <div className="success" role="status">
-                    Subscription started.
-                </div>
-            )}
+            <div className="success" role="status">
+                {confirmed && <>Subscription started.</>}
+            </div>
             <button type="submit">Start subscription</button>
         </Form>
     );

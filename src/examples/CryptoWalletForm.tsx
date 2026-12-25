@@ -57,11 +57,9 @@ const CryptoWalletForm = () => {
                     patternMismatch: `That isn't a valid ${network.label} address`
                 }}
             />
-            {saved && (
-                <div className="success" role="status">
-                    Address saved to your address book.
-                </div>
-            )}
+            <div className="success" role="status">
+                {saved && <>Address saved to your address book.</>}
+            </div>
             <button type="submit">Save address</button>
         </Form>
     );

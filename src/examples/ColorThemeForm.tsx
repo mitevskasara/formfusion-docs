@@ -61,11 +61,9 @@ const ColorThemeForm = () => {
                 required
             />
             <Preview form={config} />
-            {saved && (
-                <div className="success" role="status">
-                    Theme saved.
-                </div>
-            )}
+            <div className="success" role="status">
+                {saved && <>Theme saved.</>}
+            </div>
             <button type="submit">Save theme</button>
         </Form>
     );

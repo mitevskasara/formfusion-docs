@@ -51,11 +51,9 @@ const ProductReviewForm = () => {
                 type="checkbox"
                 label="I would recommend this product"
             />
-            {rating && (
-                <div className="success" role="status">
-                    Thanks for your {rating}-star review!
-                </div>
-            )}
+            <div className="success" role="status">
+                {rating && <>Thanks for your {rating}-star review!</>}
+            </div>
             <button type="submit">Post review</button>
         </Form>
     );
