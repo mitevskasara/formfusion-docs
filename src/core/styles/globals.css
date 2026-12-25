@@ -39,6 +39,13 @@ body {
     transition: background-color var(--transition), color var(--transition);
 }
 
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
 ::selection {
     background-color: var(--primary-active);
     color: var(--title);
