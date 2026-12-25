@@ -93,9 +93,7 @@ const patterns = {
         description: 'Used for fields for editing a url'
     },
     tel: {
-        info:
-            'Enter a valid/invalid phone number to test. A valid phone number has 7 to 15 digits, an optional leading ' +
-            ', and may use spaces, dots, hyphens or parentheses between digits. For example:',
+        info: "Enter a valid/invalid phone number to test. A valid phone number has 7 to 15 digits, an optional leading '+', and may use spaces, dots, hyphens or parentheses between digits. For example:",
         correct: '<span>+1 1234567890</span> is a valid phone number',
         incorrect:
             '<span>12-34</span> is not a valid phone number (too few digits)',
