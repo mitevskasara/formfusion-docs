@@ -196,6 +196,47 @@ const MyForm = () => {
         <Grid item xs={12}>
           <Button type="submit" variant="contained">
             Submit
+const SELECT_USAGE = `import { Form, Select } from "formfusion";
+import "./App.css";
+
+const MyForm = () => {
+  const onSubmit = (data: object) => {
+    console.log("Form submitted successfully", data);
+  };
+
+  return (
+    <Form onSubmit={onSubmit} className="form">
+      <Select
+        name="country"
+        label="Country"
+        placeholder="Choose your country"
+        required
+        validation="Please choose a country."
+        options={[
+          { value: "mk", label: "North Macedonia" },
+          { value: "de", label: "Germany" },
+          { value: "us", label: "United States" }
+        ]}
+      />
+      <Select
+        name="interests"
+        label="Interests"
+        helperText="Pick as many as you like"
+        multiple
+        options={[
+          { value: "design", label: "Design" },
+          { value: "frontend", label: "Frontend" },
+          { value: "backend", label: "Backend" }
+        ]}
+      />
+      <button type="submit">Submit</button>
+    </Form>
+  );
+};
+
+export default MyForm;
+`;
+
           </Button>
         </Grid>
       </Grid>
@@ -344,7 +385,8 @@ export default MyForm;
 export const COMPONENTS = {
     form: FORM_USAGE,
     input: INPUT_USAGE,
-    textarea: TEXTAREA_USAGE
+    textarea: TEXTAREA_USAGE,
+    select: SELECT_USAGE
 } as any;
 
 export const INTEGRATIONS = {

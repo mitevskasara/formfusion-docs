@@ -31,6 +31,11 @@ const NAV: Nav[] = [
                 url: `/${ROUTES.textarea}`
             },
             {
+                key: 'select',
+                title: 'Select',
+                url: `/${ROUTES.select}`
+            },
+            {
                 key: 'useform',
                 title: 'UseForm',
                 url: `/${ROUTES.useform}`
@@ -87,14 +92,18 @@ const NAV: Nav[] = [
 const withV1Prefix = (url: string) =>
     url.replace(/^\/docs\//, '/docs/v1/').replace(/^\/docs$/, '/docs/v1');
 
+const V2_ONLY = ['select'];
+
 export const NAV_V1: Nav[] = NAV.map((item) => ({
     ...item,
     url: withV1Prefix(item.url),
-    sublist: item.sublist?.map((sublistItem) => ({
-        ...sublistItem,
-        url: withV1Prefix(sublistItem.url),
-        title: sublistItem.key === 'connect' ? 'Connect' : sublistItem.title
-    }))
+    sublist: item.sublist
+        ?.filter((sublistItem) => !V2_ONLY.includes(sublistItem.key))
+        .map((sublistItem) => ({
+            ...sublistItem,
+            url: withV1Prefix(sublistItem.url),
+            title: sublistItem.key === 'connect' ? 'Connect' : sublistItem.title
+        }))
 }));
 
 export default NAV;

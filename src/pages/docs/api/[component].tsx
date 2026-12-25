@@ -47,16 +47,15 @@ const API = ({ data }: IApiProps) => {
                 <Typography variant="heading5" htmlElement="h3">
                     {data?.title} properties
                 </Typography>
-                <Typography variant="body1">
-                    Props of the
-                    <Link
-                        href={data?.url ?? ''}
-                        target="_blank"
-                        internal={false}>
-                        &nbsp;native component&nbsp;
-                    </Link>
-                    are also available.
-                </Typography>
+                {data?.url && (
+                    <Typography variant="body1">
+                        Props of the
+                        <Link href={data.url} target="_blank" internal={false}>
+                            &nbsp;native component&nbsp;
+                        </Link>
+                        are also available.
+                    </Typography>
+                )}
                 <PropsTable data={data} />
             </Section>
             <Section id="example" ref={exampleRef}>
@@ -70,16 +69,18 @@ const API = ({ data }: IApiProps) => {
                         margin={false}>
                         Example
                     </Typography>
-                    <Button>
-                        <Link
-                            href={data?.exampleUrl}
-                            target="_blank"
-                            icon="stackblitz"
-                            internal={false}
-                            color={'var(--on-primary)'}>
-                            Try it out&nbsp;&nbsp;
-                        </Link>
-                    </Button>
+                    {data?.exampleUrl && (
+                        <Button>
+                            <Link
+                                href={data.exampleUrl}
+                                target="_blank"
+                                icon="stackblitz"
+                                internal={false}
+                                color={'var(--on-primary)'}>
+                                Try it out&nbsp;&nbsp;
+                            </Link>
+                        </Button>
+                    )}
                 </Flex>
                 <Code language="javascript">{COMPONENTS[data?.key]}</Code>
                 <br />
@@ -97,7 +98,8 @@ export async function getStaticPaths() {
         paths: [
             { params: { component: 'form' } },
             { params: { component: 'input' } },
-            { params: { component: 'textarea' } }
+            { params: { component: 'textarea' } },
+            { params: { component: 'select' } }
         ],
         fallback: true
     };

@@ -5,6 +5,7 @@ export default {
     form: 'Form component',
     input: 'Input component',
     textarea: 'Textarea component',
+    select: 'Select component',
     useform: 'UseForm hook',
     connect: 'Connect function',
     validation: 'Validation rules',

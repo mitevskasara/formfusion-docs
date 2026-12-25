@@ -3,6 +3,7 @@ const ROUTES = {
     form: 'docs/api/form',
     input: 'docs/api/input',
     textarea: 'docs/api/textarea',
+    select: 'docs/api/select',
     useform: 'docs/api/useform',
     connect: 'docs/api/connect',
     validation: 'docs/api/validation',

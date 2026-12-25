@@ -36,8 +36,8 @@
     ],
     "exampleUrl": "https://stackblitz.com/edit/vitejs-vite-ju6zau?file=src%2FApp.tsx",
     "exampleTitle": "FormFusion Basic Textarea usage",
-    "nextUrl": "/docs/api/useform",
-    "nextUrlTitle": "UseForm",
+    "nextUrl": "/docs/api/select",
+    "nextUrlTitle": "Select",
     "metaTitle": "Advanced Textarea with built-in validation and accessibility",
     "metaDesc": "Textarea component: Optimised and customisable extension of the standard HTML textarea element built to be easily used with other FormFusion components."
 }

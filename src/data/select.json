@@ -1,0 +1,89 @@
+{
+    "key": "select",
+    "title": "Select",
+    "subtitle": "Select Component: Accessible single and multiple select with built-in validation",
+    "description": "The Select component is an accessible dropdown for choosing one option, or several with <code>multiple</code>. It follows the select-only combobox pattern: it opens with the mouse or the keyboard (Arrow keys, Home, End, Enter, Space and Escape), announces the highlighted option, and validates like any other field. It should be used as a child within the Form component. With <code>multiple</code>, the submitted value is always an array, even with one option or none chosen.",
+    "props": [
+        {
+            "name": "name",
+            "type": "string",
+            "default": "",
+            "description": "Name of the field. Used as the key of the submitted value and, without an <code>id</code>, as the id of the field.",
+            "required": true
+        },
+        {
+            "name": "options",
+            "type": "Array<{ value: string; label: string }>",
+            "default": "",
+            "description": "The options to choose from. <code>value</code> is submitted, <code>label</code> is shown.",
+            "required": true
+        },
+        {
+            "name": "multiple",
+            "type": "boolean",
+            "default": "false",
+            "description": "Allows choosing several options. The submitted value is then always an array.",
+            "required": false
+        },
+        {
+            "name": "required",
+            "type": "boolean",
+            "default": "false",
+            "description": "Requires at least one option to be chosen before the form can be submitted.",
+            "required": false
+        },
+        {
+            "name": "validation",
+            "type": "object | string",
+            "default": "{ valueMissing: 'Please fill in this field.' }",
+            "description": "Overrides the error messages. A string is shorthand for the <code>valueMissing</code> message, the one shown when a required select has no option chosen.",
+            "required": false
+        },
+        {
+            "name": "label",
+            "type": "string",
+            "default": "",
+            "description": "Label of the select field. Strongly recommended for accessibility, ensuring a more inclusive and user-friendly experience.",
+            "required": false
+        },
+        {
+            "name": "placeholder",
+            "type": "string",
+            "default": "'Select an option', or 'Select options' with multiple",
+            "description": "Text shown while no option is chosen.",
+            "required": false
+        },
+        {
+            "name": "helperText",
+            "type": "string",
+            "default": "",
+            "description": "A small helper text shown below the field, linked to it with <code>aria-describedby</code>.",
+            "required": false
+        },
+        {
+            "name": "id",
+            "type": "string",
+            "default": "name",
+            "description": "Id of the field. Falls back to <code>name</code>.",
+            "required": false
+        },
+        {
+            "name": "classes",
+            "type": "{ root: string; field: string; label: string; error: string; helperText: string; }",
+            "default": "",
+            "description": "Classes applied to the root, label, error and helper text elements.",
+            "required": false
+        },
+        {
+            "name": "className",
+            "type": "string",
+            "default": "",
+            "description": "Class applied to the select control.",
+            "required": false
+        }
+    ],
+    "nextUrl": "/docs/api/useform",
+    "nextUrlTitle": "UseForm",
+    "metaTitle": "Accessible React Select with single and multiple selection and validation",
+    "metaDesc": "Select component: an accessible, keyboard-friendly dropdown for FormFusion forms with single and multiple selection, required validation and custom error messages."
+}

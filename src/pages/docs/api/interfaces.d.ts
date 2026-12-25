@@ -10,11 +10,11 @@ export interface Component {
     key: string;
     title: string;
     subtitle?: string;
-    url: string;
+    url?: string;
     description: string;
     props: Props[];
-    exampleUrl: string;
-    exampleTitle: string;
+    exampleUrl?: string;
+    exampleTitle?: string;
     nextUrl: string;
     nextUrlTitle: string;
     metaTitle: string;
