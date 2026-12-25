@@ -21,7 +21,7 @@
             "name": "formRef",
             "type": "React.RefObject<HTMLFormElement>",
             "default": "",
-            "description": "A ref to the native form element. Pass it so resetForm() can also reset the native field values, not just the internal store. It's wired automatically when you render <Form config={config}>.",
+            "description": "A ref to the native form element. Pass it so resetForm() can also reset the native field values, not just the internal store. It's wired automatically when you render <code>&lt;Form config={config}&gt;</code>.",
             "required": false
         },
         {

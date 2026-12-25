@@ -13,6 +13,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 1em;
         margin: auto;
         max-width: $container-width;
         padding: 1em $side-padding;
@@ -28,6 +29,8 @@
 
     &__list {
         display: flex;
+        flex-wrap: wrap;
+        min-width: 0;
         list-style-type: none;
         padding: 0;
         margin: 0;

@@ -39,6 +39,10 @@ const Header = ({
             <div className={classes.header__inner}>
                 <div className={classes.header__inner__left}>
                     <NextLink href="/" title="Go to Landing page">
+                        <span
+                            aria-hidden="true"
+                            className={`${classes.header__inner__left__logoMobile} icon-formfusion-circle`}
+                        />
                         <span className={classes.header__inner__left__logo}>
                             <span
                                 className={

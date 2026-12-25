@@ -13,7 +13,7 @@ interface PropsTableProps {
 
 const PropsTable = ({ data }: PropsTableProps) => {
     return (
-        <table>
+        <table className={classes.table}>
             <tbody>
                 {data?.props.map((prop: Props) => (
                     <tr id={`${data?.key}-${prop.name}`} key={prop.name}>

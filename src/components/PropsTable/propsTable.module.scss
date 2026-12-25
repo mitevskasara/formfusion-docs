@@ -1,6 +1,11 @@
 @import '@/core/styles/variables';
 @import '@/core/styles/media-queries';
 
+.table {
+    width: 100%;
+    table-layout: fixed;
+}
+
 .properties {
     display: flex;
     align-items: baseline;
@@ -8,6 +13,8 @@
 
     &__list {
         list-style: none;
+        min-width: 0;
+        overflow-wrap: anywhere;
 
         @include media(small) {
             padding-left: 1em;

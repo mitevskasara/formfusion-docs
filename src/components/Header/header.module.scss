@@ -60,6 +60,16 @@
                 gap: 0.5em;
             }
 
+            &__logoMobile {
+                display: none;
+                color: var(--primary);
+                font-size: 1.6em;
+
+                @include media(small) {
+                    display: block;
+                }
+            }
+
             &__logo {
                 color: var(--primary);
                 font-weight: 600;
@@ -107,8 +117,8 @@
                 align-items: center;
                 gap: 1.5em;
 
-                @include media(xxsmall) {
-                    margin-left: 1em;
+                @include media(xsmall) {
+                    margin-left: 0.5em;
                     gap: 0.8em;
                 }
 
